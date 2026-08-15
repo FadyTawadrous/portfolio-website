@@ -69,6 +69,7 @@ h5 {
 
 .gradient-text {
     background: linear-gradient(135deg, var(--primary-color) 0%, #9333ea 100%);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
