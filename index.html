@@ -10,12 +10,27 @@
     <meta name="description" content="Portfolio of Fady Tawadrous Ayoub — .NET Full-Stack Developer & Computer Engineer specialized in ASP.NET Core, Angular 20, Blazor, SQL Server, and Clean Architecture.">
     <meta name="author" content="Fady Tawadrous Ayoub">
     <meta name="keywords" content="Fady Tawadrous, Full Stack Developer, .NET Core, ASP.NET, Angular, Blazor, C#, SQL Server, WebAssembly, Portfolio">
+    <meta name="theme-color" content="#090d16">
 
-    <!-- Open Graph / Meta -->
+    <!-- Open Graph / Social Meta -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Fady Tawadrous Ayoub | .NET Full-Stack Developer">
     <meta property="og:description" content="Portfolio of Fady Tawadrous Ayoub — .NET Full-Stack Developer specialized in ASP.NET Core, Angular 20, Blazor, and Clean Architecture.">
     <meta property="og:image" content="profile.png">
+
+    <!-- Twitter Card Meta -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fady Tawadrous Ayoub | .NET Full-Stack Developer">
+    <meta name="twitter:description" content="Computer Engineer & .NET Full-Stack Developer building scalable enterprise web apps with ASP.NET Core, Angular 20, Blazor, and SQL Server.">
+    <meta name="twitter:image" content="profile.png">
+
+    <!-- Inline SVG Favicon (Zero 404 / Instant Load) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M20 16h24v7H28v8h13v7H28v10h-8V16z' fill='url(%23g)'/%3E%3Ccircle cx='46' cy='44' r='4.5' fill='%2322d3ee'/%3E%3C/svg%3E">
+
+    <!-- Preconnect & Google Fonts (Non-Render-Blocking Waterfall) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
     <!-- Stylesheets: Bootstrap 5.3 + FontAwesome 6 + Custom Styles -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
@@ -24,15 +39,70 @@
         integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="styles.css">
+
+    <!-- Prevent Flash of Wrong Theme (FOUC) Before First Paint -->
+    <script>
+        (function () {
+            try {
+                var stored = localStorage.getItem('portfolio-theme');
+                var theme = stored ? stored : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+                document.documentElement.setAttribute('data-bs-theme', theme);
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Structured Data (JSON-LD) for Search Engines & Recruiters -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Fady Tawadrous Ayoub",
+        "jobTitle": ".NET Full-Stack Developer",
+        "email": "mailto:fadytawadrous3@gmail.com",
+        "telephone": "+201273018817",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Cairo",
+            "addressCountry": "EG"
+        },
+        "alumniOf": [
+            {
+                "@type": "CollegeOrUniversity",
+                "name": "Faculty of Engineering, Helwan University"
+            },
+            {
+                "@type": "EducationalOrganization",
+                "name": "Information Technology Institute (ITI)"
+            }
+        ],
+        "worksFor": {
+            "@type": "Organization",
+            "name": "Travel Solutions Egypt"
+        },
+        "sameAs": [
+            "https://github.com/FadyTawadrous",
+            "https://www.linkedin.com/in/fady-tawadrous-65439a162/"
+        ],
+        "knowsAbout": [
+            "C#", "ASP.NET Core", "MVC", "Web API", "Entity Framework Core",
+            "Angular", "TypeScript", "Blazor", "Microsoft SQL Server",
+            "WebAssembly", "Clean Architecture"
+        ]
+    }
+    </script>
 </head>
 
 <body>
 
+    <!-- Keyboard Accessibility Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <!-- Reading Scroll Progress Bar -->
-    <div id="scroll-progress"></div>
+    <div id="scroll-progress" aria-hidden="true"></div>
 
     <!-- Sticky Glassmorphic Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-custom" id="navbar">
+    <nav class="navbar navbar-expand-lg navbar-custom" id="navbar" aria-label="Main navigation">
         <div class="container">
             <a class="brand-logo" href="#home">
                 <span>Fady</span><span class="brand-dot">.dev</span>
@@ -40,12 +110,12 @@
 
             <!-- Mobile Actions (Theme Toggle & Nav Toggler) -->
             <div class="d-flex align-items-center gap-2 d-lg-none">
-                <button class="btn-theme-toggle" id="theme-toggle-mobile" aria-label="Toggle theme">
-                    <i class="fas fa-sun"></i>
+                <button class="btn-theme-toggle" id="theme-toggle-mobile" type="button" aria-label="Toggle theme">
+                    <i class="fas fa-sun" aria-hidden="true"></i>
                 </button>
                 <button class="navbar-toggler border-0 shadow-none text-body p-1" type="button" data-bs-toggle="collapse"
                     data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <i class="fas fa-bars fa-lg"></i>
+                    <i class="fas fa-bars fa-lg" aria-hidden="true"></i>
                 </button>
             </div>
 
@@ -60,12 +130,21 @@
                     <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
                 </ul>
 
+                <!-- Mobile Resume CTA (Visible inside collapsed mobile menu) -->
+                <div class="d-lg-none pt-2 pb-1">
+                    <a href="Fady-Tawadrous-Ayoub-Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-nav-resume w-100 justify-content-center py-2">
+                        <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                        <span>View / Download Resume</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Actions -->
                 <div class="d-none d-lg-flex align-items-center gap-3">
-                    <button class="btn-theme-toggle" id="theme-toggle" aria-label="Toggle light and dark theme">
-                        <i id="theme-icon" class="fas fa-sun"></i>
+                    <button class="btn-theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+                        <i id="theme-icon" class="fas fa-sun" aria-hidden="true"></i>
                     </button>
-                    <a href="Fady-Tawadrous-Ayoub-Resume.pdf" target="_blank" class="btn-nav-resume">
-                        <i class="fas fa-arrow-down-to-bracket"></i>
+                    <a href="Fady-Tawadrous-Ayoub-Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-nav-resume">
+                        <i class="fas fa-arrow-down-to-bracket" aria-hidden="true"></i>
                         <span>Resume</span>
                     </a>
                 </div>
@@ -73,7 +152,7 @@
         </div>
     </nav>
 
-    <main>
+    <main id="main-content">
         <!-- ==========================================================================
              Hero Section
              ========================================================================== -->
@@ -85,8 +164,8 @@
                     <div class="col-lg-7 text-center text-lg-start">
                         <div class="reveal-fade-up">
                             <div class="status-pill mb-4">
-                                <span class="status-dot"></span>
-                                <span>Available for High-Impact Roles & Opportunities</span>
+                                <span class="status-dot" aria-hidden="true"></span>
+                                <span>Available for High-Impact Roles &amp; Opportunities</span>
                             </div>
 
                             <h1 class="hero-title">
@@ -97,7 +176,7 @@
                                 Hi, I'm <strong class="text-body fw-bold">Fady Tawadrous Ayoub</strong> — Computer Engineer
                             </h2>
 
-                            <p class="hero-description">
+                            <p class="hero-description mx-auto mx-lg-0">
                                 Delivering robust enterprise web applications powered by <strong>ASP.NET Core (MVC/Web API)</strong>, 
                                 <strong>Angular 20</strong>, <strong>Blazor</strong>, and <strong>SQL Server</strong>. Passionate about 
                                 Clean Architecture (N-Tier, Repository Pattern), query optimization, and offline-first WebAssembly solutions.
@@ -106,15 +185,15 @@
                             <!-- Hero CTAs -->
                             <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start gap-3 mb-4">
                                 <a href="#projects" class="btn-action-primary">
-                                    <i class="fas fa-laptop-code"></i>
+                                    <i class="fas fa-laptop-code" aria-hidden="true"></i>
                                     <span>Explore Projects</span>
                                 </a>
                                 <a href="Fady-Tawadrous-Ayoub-Resume.pdf" download="Fady-Tawadrous-Ayoub-Resume.pdf" class="btn-action-outline">
-                                    <i class="fas fa-file-arrow-down"></i>
+                                    <i class="fas fa-file-arrow-down" aria-hidden="true"></i>
                                     <span>Download Resume</span>
                                 </a>
                                 <a href="#contact" class="btn-action-outline">
-                                    <i class="fas fa-paper-plane"></i>
+                                    <i class="fas fa-paper-plane" aria-hidden="true"></i>
                                     <span>Get In Touch</span>
                                 </a>
                             </div>
@@ -123,36 +202,38 @@
                             <div class="d-flex align-items-center justify-content-center justify-content-lg-start gap-2 pt-2">
                                 <a href="https://github.com/FadyTawadrous" target="_blank" rel="noopener noreferrer"
                                     class="social-circle-btn" aria-label="GitHub Profile">
-                                    <i class="fab fa-github"></i>
+                                    <i class="fab fa-github" aria-hidden="true"></i>
                                 </a>
                                 <a href="https://www.linkedin.com/in/fady-tawadrous-65439a162/" target="_blank" rel="noopener noreferrer"
                                     class="social-circle-btn" aria-label="LinkedIn Profile">
-                                    <i class="fab fa-linkedin-in"></i>
+                                    <i class="fab fa-linkedin-in" aria-hidden="true"></i>
                                 </a>
                                 <a href="mailto:fadytawadrous3@gmail.com" class="social-circle-btn" aria-label="Send Email">
-                                    <i class="fas fa-envelope"></i>
+                                    <i class="fas fa-envelope" aria-hidden="true"></i>
                                 </a>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Hero Visual Avatar -->
+                    <!-- Hero Visual Avatar (LCP Prioritized) -->
                     <div class="col-lg-5">
                         <div class="hero-visual-wrapper reveal-fade-up delay-2">
                             <div class="avatar-ring-container">
                                 <div class="avatar-inner">
-                                    <img src="profile.png" alt="Fady Tawadrous Ayoub" class="profile-avatar-img">
+                                    <img src="profile.png" alt="Portrait of Fady Tawadrous Ayoub"
+                                        class="profile-avatar-img" width="330" height="330"
+                                        fetchpriority="high" decoding="async">
                                 </div>
                             </div>
 
                             <!-- Floating Tech Chips -->
                             <div class="floating-badge badge-top-left">
-                                <i class="fas fa-layer-group text-primary"></i>
-                                <span>ASP.NET Core & C#</span>
+                                <i class="fas fa-layer-group text-primary" aria-hidden="true"></i>
+                                <span>ASP.NET Core &amp; C#</span>
                             </div>
                             <div class="floating-badge badge-bottom-right">
-                                <i class="fab fa-angular text-danger"></i>
-                                <span>Angular 20 & Wasm</span>
+                                <i class="fab fa-angular text-danger" aria-hidden="true"></i>
+                                <span>Angular 20 &amp; Wasm</span>
                             </div>
                         </div>
                     </div>
@@ -164,7 +245,7 @@
         <!-- ==========================================================================
              Stats & Core Highlights
              ========================================================================== -->
-        <section class="stats-section">
+        <section class="stats-section" aria-label="Key Career Highlights">
             <div class="container">
                 <div class="row g-3">
                     <div class="col-6 col-lg-3">
@@ -188,7 +269,7 @@
                     <div class="col-6 col-lg-3">
                         <div class="stat-card reveal-fade-up delay-4">
                             <div class="stat-number">100%</div>
-                            <div class="stat-label">Clean Code & Security Mindset</div>
+                            <div class="stat-label">Clean Code &amp; Security Mindset</div>
                         </div>
                     </div>
                 </div>
@@ -207,17 +288,25 @@
                         With a Bachelor's in Computer Engineering from Helwan University and intensive specialization 
                         at the Information Technology Institute (ITI), I design clean, maintainable systems that scale seamlessly.
                     </p>
+
+                    <!-- Recruiter Quick-Facts Strip -->
+                    <div class="quick-facts-bar mt-4">
+                        <span class="fact-pill"><i class="fas fa-graduation-cap text-primary" aria-hidden="true"></i> B.Sc. Computer Engineering</span>
+                        <span class="fact-pill"><i class="fas fa-shield-check text-success" aria-hidden="true"></i> Military Status: Completed</span>
+                        <span class="fact-pill"><i class="fas fa-location-dot text-warning" aria-hidden="true"></i> Cairo, Egypt (Open to Remote/Relocation)</span>
+                        <span class="fact-pill"><i class="fas fa-language text-info" aria-hidden="true"></i> Arabic (Native) &bull; English (Professional)</span>
+                    </div>
                 </div>
 
                 <div class="row g-4 align-items-stretch">
                     <div class="col-lg-4">
                         <div class="card-glass h-100 reveal-fade-up delay-1">
                             <div class="feature-point-icon mb-4">
-                                <i class="fas fa-sitemap"></i>
+                                <i class="fas fa-sitemap" aria-hidden="true"></i>
                             </div>
-                            <h4 class="fw-bold mb-3">Clean Architecture</h4>
+                            <h3 class="h4 fw-bold mb-3">Clean Architecture</h3>
                             <p class="mb-0">
-                                Implementing 3-Tier and N-Tier architectures, Repository & Unit of Work patterns, and Dependency Injection to ensure strict separation of concerns, testability, and maintainability.
+                                Implementing 3-Tier and N-Tier architectures, Repository &amp; Unit of Work patterns, and Dependency Injection to ensure strict separation of concerns, testability, and maintainability.
                             </p>
                         </div>
                     </div>
@@ -225,9 +314,9 @@
                     <div class="col-lg-4">
                         <div class="card-glass h-100 reveal-fade-up delay-2">
                             <div class="feature-point-icon mb-4" style="background: rgba(16, 185, 129, 0.12); color: #10b981;">
-                                <i class="fas fa-database"></i>
+                                <i class="fas fa-database" aria-hidden="true"></i>
                             </div>
-                            <h4 class="fw-bold mb-3">Database & Performance</h4>
+                            <h3 class="h4 fw-bold mb-3">Database &amp; Performance</h3>
                             <p class="mb-0">
                                 Deep proficiency in SQL Server query optimization, indexing strategies, transactions, and Entity Framework Core migrations to handle enterprise data loads with minimal latency.
                             </p>
@@ -237,9 +326,9 @@
                     <div class="col-lg-4">
                         <div class="card-glass h-100 reveal-fade-up delay-3">
                             <div class="feature-point-icon mb-4" style="background: rgba(6, 182, 212, 0.12); color: #06b6d4;">
-                                <i class="fas fa-microchip"></i>
+                                <i class="fas fa-microchip" aria-hidden="true"></i>
                             </div>
-                            <h4 class="fw-bold mb-3">Next-Gen Web & Wasm</h4>
+                            <h3 class="h4 fw-bold mb-3">Next-Gen Web &amp; Wasm</h3>
                             <p class="mb-0">
                                 Leveraging client-side WebAssembly, Web Workers, and WebCodecs for privacy-first, heavy client processing, paired with reactive Angular 20 Signals and Blazor real-time dashboards.
                             </p>
@@ -256,7 +345,7 @@
             <div class="container">
                 <div class="section-header text-center reveal-fade-up">
                     <span class="section-subtitle">Career Journey</span>
-                    <h2 class="section-title">Work Experience & Professional Training</h2>
+                    <h2 class="section-title">Work Experience &amp; Professional Training</h2>
                     <p class="mx-auto" style="max-width: 640px;">
                         Proven track record of delivering enterprise-grade software and completing intensive full-stack development code camps.
                     </p>
@@ -268,16 +357,16 @@
 
                             <!-- Experience 1: Travel Solutions Egypt -->
                             <div class="timeline-item reveal-fade-up">
-                                <div class="timeline-dot"></div>
+                                <div class="timeline-dot" aria-hidden="true"></div>
                                 <div class="timeline-card">
                                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
                                         <div class="timeline-company">
-                                            <i class="fas fa-building text-primary"></i>
+                                            <i class="fas fa-building text-primary" aria-hidden="true"></i>
                                             <span>Travel Solutions Egypt</span>
                                         </div>
                                         <span class="timeline-date">04 / 2026 – Present</span>
                                     </div>
-                                    <h5 class="fw-bold mb-3 text-primary">Full-Stack Developer</h5>
+                                    <h3 class="h5 fw-bold mb-3 text-primary">Full-Stack Developer</h3>
                                     <ul class="mb-3 text-muted ps-3">
                                         <li class="mb-2">Develop and maintain comprehensive enterprise travel software systems managing client reservations, dynamic pricing engines, multi-currency accounting, and executive reporting.</li>
                                         <li class="mb-2">Optimize SQL Server databases, fine-tuning complex relational queries, execution plans, and ensuring ACID data integrity across high-concurrency workflows.</li>
@@ -295,20 +384,20 @@
 
                             <!-- Experience 2: ITI -->
                             <div class="timeline-item reveal-fade-up delay-1">
-                                <div class="timeline-dot"></div>
+                                <div class="timeline-dot" aria-hidden="true"></div>
                                 <div class="timeline-card">
                                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
                                         <div class="timeline-company">
-                                            <i class="fas fa-graduation-cap text-success"></i>
+                                            <i class="fas fa-graduation-cap text-success" aria-hidden="true"></i>
                                             <span>Information Technology Institute (ITI)</span>
                                         </div>
                                         <span class="timeline-date">07 / 2025 – 12 / 2025</span>
                                     </div>
-                                    <h5 class="fw-bold mb-3 text-primary">Full-Stack Web Development Scholar (.NET)</h5>
+                                    <h3 class="h5 fw-bold mb-3 text-primary">Full-Stack Web Development Scholar (.NET)</h3>
                                     <ul class="mb-3 text-muted ps-3">
                                         <li class="mb-2">Selected for the prestigious 4-Month Intensive Code Camp (ICC / ITP) by the Ministry of Communications and Information Technology (MCIT), Cairo University Branch.</li>
                                         <li class="mb-2">Mastered enterprise architecture with ASP.NET Core Web API, Entity Framework Core, SQL Server, and Angular frontend development.</li>
-                                        <li>Graduated with honors upon delivering a production-grade e-commerce application incorporating Stripe payments, Face ID authentication, and an AI RAG chatbot.</li>
+                                        <li>Graduated upon delivering a production-grade e-commerce application incorporating Stripe &amp; PayPal payments, Face ID authentication, and an AI RAG chatbot.</li>
                                     </ul>
                                     <div class="d-flex flex-wrap gap-2">
                                         <span class="tech-chip">.NET Core</span>
@@ -333,7 +422,7 @@
             <div class="container">
                 <div class="section-header text-center reveal-fade-up">
                     <span class="section-subtitle">Technical Competence</span>
-                    <h2 class="section-title">Skills & Modern Toolset</h2>
+                    <h2 class="section-title">Skills &amp; Modern Toolset</h2>
                     <p class="mx-auto" style="max-width: 640px;">
                         A comprehensive technology stack honed through academic computer engineering and hands-on production application development.
                     </p>
@@ -346,16 +435,16 @@
                         <div class="skill-category-card reveal-fade-up delay-1">
                             <div class="category-icon-header">
                                 <div class="category-icon-box cat-backend">
-                                    <i class="fas fa-server"></i>
+                                    <i class="fas fa-server" aria-hidden="true"></i>
                                 </div>
                                 <div>
-                                    <h5 class="fw-bold mb-1">Backend & APIs</h5>
+                                    <h3 class="h5 fw-bold mb-1">Backend &amp; APIs</h3>
                                     <span class="small text-muted">Core Engine</span>
                                 </div>
                             </div>
                             <div class="d-flex flex-wrap gap-2">
-                                <span class="tech-chip"><i class="fas fa-code text-primary"></i> C#</span>
-                                <span class="tech-chip"><i class="fab fa-microsoft text-primary"></i> ASP.NET Core</span>
+                                <span class="tech-chip"><i class="fas fa-code text-primary" aria-hidden="true"></i> C#</span>
+                                <span class="tech-chip"><i class="fab fa-microsoft text-primary" aria-hidden="true"></i> ASP.NET Core</span>
                                 <span class="tech-chip">Web API</span>
                                 <span class="tech-chip">MVC Architecture</span>
                                 <span class="tech-chip">Entity Framework Core</span>
@@ -372,22 +461,23 @@
                         <div class="skill-category-card reveal-fade-up delay-2">
                             <div class="category-icon-header">
                                 <div class="category-icon-box cat-frontend">
-                                    <i class="fas fa-desktop"></i>
+                                    <i class="fas fa-desktop" aria-hidden="true"></i>
                                 </div>
                                 <div>
-                                    <h5 class="fw-bold mb-1">Frontend & Reactive UI</h5>
+                                    <h3 class="h5 fw-bold mb-1">Frontend &amp; Reactive UI</h3>
                                     <span class="small text-muted">Modern Web</span>
                                 </div>
                             </div>
                             <div class="d-flex flex-wrap gap-2">
-                                <span class="tech-chip"><i class="fab fa-angular text-danger"></i> Angular 20</span>
-                                <span class="tech-chip"><i class="fab fa-js text-warning"></i> TypeScript</span>
+                                <span class="tech-chip"><i class="fab fa-angular text-danger" aria-hidden="true"></i> Angular 20</span>
+                                <span class="tech-chip"><i class="fab fa-js text-warning" aria-hidden="true"></i> TypeScript</span>
                                 <span class="tech-chip">JavaScript (ES6+)</span>
+                                <span class="tech-chip">Angular Material</span>
                                 <span class="tech-chip">Blazor WebAssembly</span>
                                 <span class="tech-chip">Razor Pages</span>
-                                <span class="tech-chip"><i class="fab fa-bootstrap text-info"></i> Bootstrap 5</span>
+                                <span class="tech-chip"><i class="fab fa-bootstrap text-info" aria-hidden="true"></i> Bootstrap 5</span>
                                 <span class="tech-chip">Tailwind CSS</span>
-                                <span class="tech-chip">HTML5 & CSS3</span>
+                                <span class="tech-chip">HTML5 &amp; CSS3</span>
                             </div>
                         </div>
                     </div>
@@ -397,15 +487,15 @@
                         <div class="skill-category-card reveal-fade-up delay-3">
                             <div class="category-icon-header">
                                 <div class="category-icon-box cat-db">
-                                    <i class="fas fa-database"></i>
+                                    <i class="fas fa-database" aria-hidden="true"></i>
                                 </div>
                                 <div>
-                                    <h5 class="fw-bold mb-1">Database & Data</h5>
-                                    <span class="small text-muted">Storage & Optimization</span>
+                                    <h3 class="h5 fw-bold mb-1">Database &amp; Data</h3>
+                                    <span class="small text-muted">Storage &amp; Optimization</span>
                                 </div>
                             </div>
                             <div class="d-flex flex-wrap gap-2">
-                                <span class="tech-chip"><i class="fas fa-table text-warning"></i> Microsoft SQL Server</span>
+                                <span class="tech-chip"><i class="fas fa-table text-warning" aria-hidden="true"></i> Microsoft SQL Server</span>
                                 <span class="tech-chip">T-SQL</span>
                                 <span class="tech-chip">Query Optimization</span>
                                 <span class="tech-chip">Indexing Strategies</span>
@@ -421,22 +511,22 @@
                         <div class="skill-category-card reveal-fade-up delay-1">
                             <div class="category-icon-header">
                                 <div class="category-icon-box cat-cloud">
-                                    <i class="fas fa-cloud"></i>
+                                    <i class="fas fa-cloud" aria-hidden="true"></i>
                                 </div>
                                 <div>
-                                    <h5 class="fw-bold mb-1">Cloud, Wasm & Next-Gen</h5>
-                                    <span class="small text-muted">Edge & Client Power</span>
+                                    <h3 class="h5 fw-bold mb-1">Cloud, Wasm &amp; Next-Gen</h3>
+                                    <span class="small text-muted">Edge &amp; Client Power</span>
                                 </div>
                             </div>
                             <div class="d-flex flex-wrap gap-2">
-                                <span class="tech-chip"><i class="fas fa-bolt text-info"></i> WebAssembly (Wasm)</span>
+                                <span class="tech-chip"><i class="fas fa-bolt text-info" aria-hidden="true"></i> WebAssembly (Wasm)</span>
                                 <span class="tech-chip">Web Workers</span>
                                 <span class="tech-chip">WebCodecs API</span>
-                                <span class="tech-chip">Cloudflare Workers & KV</span>
+                                <span class="tech-chip">Cloudflare Workers &amp; KV</span>
                                 <span class="tech-chip">Progressive Web Apps (PWA)</span>
                                 <span class="tech-chip">AI RAG Chatbots</span>
-                                <span class="tech-chip">Stripe Payment Gateway</span>
-                                <span class="tech-chip">OAuth & JWT</span>
+                                <span class="tech-chip">Stripe &amp; PayPal APIs</span>
+                                <span class="tech-chip">OAuth &amp; JWT</span>
                             </div>
                         </div>
                     </div>
@@ -446,10 +536,10 @@
                         <div class="skill-category-card reveal-fade-up delay-2">
                             <div class="category-icon-header">
                                 <div class="category-icon-box cat-arch">
-                                    <i class="fas fa-cubes"></i>
+                                    <i class="fas fa-cubes" aria-hidden="true"></i>
                                 </div>
                                 <div>
-                                    <h5 class="fw-bold mb-1">Architecture & Patterns</h5>
+                                    <h3 class="h5 fw-bold mb-1">Architecture &amp; Patterns</h3>
                                     <span class="small text-muted">Software Craftsmanship</span>
                                 </div>
                             </div>
@@ -461,6 +551,7 @@
                                 <span class="tech-chip">Design Patterns</span>
                                 <span class="tech-chip">Soft Delete Pattern</span>
                                 <span class="tech-chip">Dynamic Localization (i18n)</span>
+                                <span class="tech-chip">Agile Teamwork</span>
                             </div>
                         </div>
                     </div>
@@ -470,15 +561,15 @@
                         <div class="skill-category-card reveal-fade-up delay-3">
                             <div class="category-icon-header">
                                 <div class="category-icon-box cat-tools">
-                                    <i class="fas fa-wrench"></i>
+                                    <i class="fas fa-wrench" aria-hidden="true"></i>
                                 </div>
                                 <div>
-                                    <h5 class="fw-bold mb-1">Tools & Platforms</h5>
+                                    <h3 class="h5 fw-bold mb-1">Tools &amp; Platforms</h3>
                                     <span class="small text-muted">Developer Ecosystem</span>
                                 </div>
                             </div>
                             <div class="d-flex flex-wrap gap-2">
-                                <span class="tech-chip"><i class="fab fa-git-alt text-danger"></i> Git & GitHub</span>
+                                <span class="tech-chip"><i class="fab fa-git-alt text-danger" aria-hidden="true"></i> Git &amp; GitHub</span>
                                 <span class="tech-chip">Visual Studio 2022</span>
                                 <span class="tech-chip">VS Code</span>
                                 <span class="tech-chip">SQL Server Mgmt Studio (SSMS)</span>
@@ -500,115 +591,121 @@
             <div class="container">
                 <div class="section-header text-center reveal-fade-up">
                     <span class="section-subtitle">Portfolio Highlights</span>
-                    <h2 class="section-title">Production & Featured Applications</h2>
+                    <h2 class="section-title">Production &amp; Featured Applications</h2>
                     <p class="mx-auto" style="max-width: 680px;">
                         Interactive showcase of enterprise systems, offline-first WebAssembly utilities, and scalable full-stack web applications.
                     </p>
                 </div>
 
                 <!-- Filter Controls -->
-                <div class="project-filter-group reveal-fade-up">
-                    <button class="btn-filter active" data-filter="all">All Projects (6)</button>
-                    <button class="btn-filter" data-filter="dotnet">.NET & Full-Stack</button>
-                    <button class="btn-filter" data-filter="angular">Angular & Frontend</button>
-                    <button class="btn-filter" data-filter="cloud-wasm">Cloud & WebAssembly</button>
+                <div class="project-filter-group reveal-fade-up" role="group" aria-label="Filter projects by technology">
+                    <button type="button" class="btn-filter active" data-filter="all" aria-pressed="true">All Projects (6)</button>
+                    <button type="button" class="btn-filter" data-filter="dotnet" aria-pressed="false">.NET &amp; Full-Stack (3)</button>
+                    <button type="button" class="btn-filter" data-filter="angular" aria-pressed="false">Angular &amp; Frontend (4)</button>
+                    <button type="button" class="btn-filter" data-filter="cloud-wasm" aria-pressed="false">Cloud &amp; WebAssembly (1)</button>
                 </div>
 
                 <div class="row g-4 justify-content-center">
 
                     <!-- Project 1: ZeroCloud Studio -->
                     <div class="col-lg-4 col-md-6 project-item-col" data-category="angular cloud-wasm">
-                        <div class="project-card reveal-fade-up delay-1">
+                        <article class="project-card reveal-fade-up delay-1">
                             <div class="project-thumb-container">
-                                <img src="https://img.youtube.com/vi/8s-9gYGvvbg/hqdefault.jpg" alt="ZeroCloud Studio Thumbnail" class="project-thumb-img" loading="lazy">
-                                <span class="project-badge-tag"><i class="fas fa-shield-halved"></i> Privacy-First PWA</span>
+                                <img src="https://img.youtube.com/vi/8s-9gYGvvbg/hqdefault.jpg"
+                                    alt="ZeroCloud Studio Offline Media Converter Preview"
+                                    class="project-thumb-img" width="480" height="270" loading="lazy" decoding="async">
+                                <span class="project-badge-tag"><i class="fas fa-shield-halved" aria-hidden="true"></i> Privacy-First PWA</span>
                                 <div class="project-thumb-overlay">
-                                    <button class="play-video-btn" data-bs-toggle="modal" data-bs-target="#videoModal"
-                                        data-video-id="8s-9gYGvvbg" data-video-title="ZeroCloud Studio (Offline Media Converter)" aria-label="Play Demo Video">
-                                        <i class="fas fa-play"></i>
+                                    <button type="button" class="play-video-btn" data-bs-toggle="modal" data-bs-target="#videoModal"
+                                        data-video-id="8s-9gYGvvbg" data-video-title="ZeroCloud Studio (Offline Media Converter)" aria-label="Play ZeroCloud Studio Demo Video">
+                                        <i class="fas fa-play" aria-hidden="true"></i>
                                     </button>
                                 </div>
                             </div>
                             <div class="project-body">
                                 <h3 class="project-title">ZeroCloud Studio</h3>
                                 <p class="project-desc">
-                                    A completely offline, privacy-first Progressive Web App (PWA) for converting images, video, audio, and PDFs entirely in the browser without server uploads. Features multi-threaded Web Workers, WebAssembly (Photon, Mediabunny), and WebCodecs, backed by a serverless analytics pipeline on Cloudflare Workers & KV.
+                                    A completely offline, privacy-first Progressive Web App (PWA) for converting images, video, audio, and PDFs entirely in the browser without server uploads. Features multi-threaded Web Workers, WebAssembly (Photon, Mediabunny), and WebCodecs, backed by a custom serverless analytics pipeline on Cloudflare Workers &amp; KV.
                                 </p>
                                 <div class="project-tags">
                                     <span class="tag-badge">Angular 20</span>
                                     <span class="tag-badge">WebAssembly (Wasm)</span>
-                                    <span class="tag-badge">Web Workers</span>
-                                    <span class="tag-badge">Cloudflare Workers</span>
+                                    <span class="tag-badge">WebCodecs</span>
+                                    <span class="tag-badge">Cloudflare Workers &amp; KV</span>
                                     <span class="tag-badge">TypeScript</span>
                                 </div>
                                 <div class="project-actions">
                                     <a href="https://zerocloud-studio.pages.dev/" target="_blank" rel="noopener noreferrer" class="btn-project-action btn-live">
-                                        <i class="fas fa-arrow-up-right-from-square"></i> Live App
+                                        <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live App
                                     </a>
                                     <a href="https://github.com/FadyTawadrous/ZeroCloud-Studio" target="_blank" rel="noopener noreferrer" class="btn-project-action">
-                                        <i class="fab fa-github"></i> GitHub
+                                        <i class="fab fa-github" aria-hidden="true"></i> GitHub
                                     </a>
-                                    <button class="btn-project-action" data-bs-toggle="modal" data-bs-target="#videoModal"
+                                    <button type="button" class="btn-project-action" data-bs-toggle="modal" data-bs-target="#videoModal"
                                         data-video-id="8s-9gYGvvbg" data-video-title="ZeroCloud Studio Demo">
-                                        <i class="fas fa-play-circle text-primary"></i> Demo
+                                        <i class="fas fa-play-circle text-primary" aria-hidden="true"></i> Demo
                                     </button>
                                 </div>
                             </div>
-                        </div>
+                        </article>
                     </div>
 
                     <!-- Project 2: E-Commerce App -->
                     <div class="col-lg-4 col-md-6 project-item-col" data-category="dotnet angular">
-                        <div class="project-card reveal-fade-up delay-2">
+                        <article class="project-card reveal-fade-up delay-2">
                             <div class="project-thumb-container">
-                                <img src="https://img.youtube.com/vi/KUVz6iifiwE/hqdefault.jpg" alt="E-Commerce App Thumbnail" class="project-thumb-img" loading="lazy">
-                                <span class="project-badge-tag"><i class="fas fa-trophy"></i> ITI Graduation Project</span>
+                                <img src="https://img.youtube.com/vi/KUVz6iifiwE/hqdefault.jpg"
+                                    alt="Full-Stack E-Commerce Platform Preview"
+                                    class="project-thumb-img" width="480" height="270" loading="lazy" decoding="async">
+                                <span class="project-badge-tag"><i class="fas fa-trophy" aria-hidden="true"></i> ITI Graduation Project</span>
                                 <div class="project-thumb-overlay">
-                                    <button class="play-video-btn" data-bs-toggle="modal" data-bs-target="#videoModal"
-                                        data-video-id="KUVz6iifiwE" data-video-title="Full-Stack E-Commerce Platform Demo" aria-label="Play Demo Video">
-                                        <i class="fas fa-play"></i>
+                                    <button type="button" class="play-video-btn" data-bs-toggle="modal" data-bs-target="#videoModal"
+                                        data-video-id="KUVz6iifiwE" data-video-title="Full-Stack E-Commerce Platform Demo" aria-label="Play Full-Stack E-Commerce Platform Demo Video">
+                                        <i class="fas fa-play" aria-hidden="true"></i>
                                     </button>
                                 </div>
                             </div>
                             <div class="project-body">
                                 <h3 class="project-title">Full-Stack E-Commerce Platform</h3>
                                 <p class="project-desc">
-                                    Enterprise 3-tier shopping platform applying Repository Pattern & Dependency Injection. Features Stripe payments, JWT auth, role-based access, Google OAuth, Face ID authentication, an AI-powered RAG chatbot, and OpenStreetMap store locator.
+                                    Enterprise 3-tier shopping platform applying Repository Pattern &amp; Dependency Injection. Features Stripe &amp; PayPal payments, JWT &amp; Google OAuth, Face ID authentication, AI-powered RAG chatbot, background jobs, admin dashboard, and OpenStreetMap integration.
                                 </p>
                                 <div class="project-tags">
                                     <span class="tag-badge">ASP.NET Core 8 Web API</span>
                                     <span class="tag-badge">Angular 20</span>
                                     <span class="tag-badge">SQL Server</span>
-                                    <span class="tag-badge">Stripe API</span>
+                                    <span class="tag-badge">Stripe &amp; PayPal</span>
                                     <span class="tag-badge">AI RAG Chatbot</span>
-                                    <span class="tag-badge">Face ID</span>
+                                    <span class="tag-badge">Tailwind &amp; Material</span>
                                 </div>
                                 <div class="project-actions">
                                     <a href="https://github.com/FadyTawadrous/Ecom" target="_blank" rel="noopener noreferrer" class="btn-project-action">
-                                        <i class="fab fa-github"></i> Backend
+                                        <i class="fab fa-github" aria-hidden="true"></i> Backend
                                     </a>
                                     <a href="https://github.com/FadyTawadrous/Ecom.Client" target="_blank" rel="noopener noreferrer" class="btn-project-action">
-                                        <i class="fab fa-github"></i> Frontend
+                                        <i class="fab fa-github" aria-hidden="true"></i> Frontend
                                     </a>
-                                    <button class="btn-project-action" data-bs-toggle="modal" data-bs-target="#videoModal"
+                                    <button type="button" class="btn-project-action" data-bs-toggle="modal" data-bs-target="#videoModal"
                                         data-video-id="KUVz6iifiwE" data-video-title="Full-Stack E-Commerce Platform Demo">
-                                        <i class="fas fa-play-circle text-primary"></i> Demo
+                                        <i class="fas fa-play-circle text-primary" aria-hidden="true"></i> Demo
                                     </button>
                                 </div>
                             </div>
-                        </div>
+                        </article>
                     </div>
 
                     <!-- Project 3: Real-Time Task Management -->
                     <div class="col-lg-4 col-md-6 project-item-col" data-category="dotnet">
-                        <div class="project-card reveal-fade-up delay-3">
+                        <article class="project-card reveal-fade-up delay-3">
                             <div class="project-thumb-container">
-                                <img src="https://img.youtube.com/vi/9ai9xt8iOzA/hqdefault.jpg" alt="Task Management App Thumbnail" class="project-thumb-img" loading="lazy">
-                                <span class="project-badge-tag"><i class="fas fa-bolt"></i> Real-Time Blazor</span>
+                                <img src="https://img.youtube.com/vi/9ai9xt8iOzA/hqdefault.jpg"
+                                    alt="Real-Time Blazor Task Management App Preview"
+                                    class="project-thumb-img" width="480" height="270" loading="lazy" decoding="async">
+                                <span class="project-badge-tag"><i class="fas fa-bolt" aria-hidden="true"></i> Real-Time Blazor</span>
                                 <div class="project-thumb-overlay">
-                                    <button class="play-video-btn" data-bs-toggle="modal" data-bs-target="#videoModal"
-                                        data-video-id="9ai9xt8iOzA" data-video-title="Real-Time Task Management Dashboard Demo" aria-label="Play Demo Video">
-                                        <i class="fas fa-play"></i>
+                                    <button type="button" class="play-video-btn" data-bs-toggle="modal" data-bs-target="#videoModal"
+                                        data-video-id="9ai9xt8iOzA" data-video-title="Real-Time Task Management Dashboard Demo" aria-label="Play Real-Time Task Management Demo Video">
+                                        <i class="fas fa-play" aria-hidden="true"></i>
                                     </button>
                                 </div>
                             </div>
@@ -627,32 +724,34 @@
                                 </div>
                                 <div class="project-actions">
                                     <a href="https://github.com/FadyTawadrous/TaskManager" target="_blank" rel="noopener noreferrer" class="btn-project-action">
-                                        <i class="fab fa-github"></i> GitHub
+                                        <i class="fab fa-github" aria-hidden="true"></i> GitHub
                                     </a>
-                                    <button class="btn-project-action" data-bs-toggle="modal" data-bs-target="#videoModal"
+                                    <button type="button" class="btn-project-action" data-bs-toggle="modal" data-bs-target="#videoModal"
                                         data-video-id="9ai9xt8iOzA" data-video-title="Task Management Dashboard Demo">
-                                        <i class="fas fa-play-circle text-primary"></i> Demo
+                                        <i class="fas fa-play-circle text-primary" aria-hidden="true"></i> Demo
                                     </button>
                                 </div>
                             </div>
-                        </div>
+                        </article>
                     </div>
 
                     <!-- Project 4: MVC HR Manager -->
                     <div class="col-lg-4 col-md-6 project-item-col" data-category="dotnet">
-                        <div class="project-card reveal-fade-up delay-1">
+                        <article class="project-card reveal-fade-up delay-1">
                             <div class="project-thumb-container">
-                                <img src="https://img.youtube.com/vi/PLGwa9oQzPw/hqdefault.jpg" alt="HR Manager Thumbnail" class="project-thumb-img" loading="lazy">
-                                <span class="project-badge-tag"><i class="fas fa-sitemap"></i> Decoupled 3-Tier</span>
+                                <img src="https://img.youtube.com/vi/PLGwa9oQzPw/hqdefault.jpg"
+                                    alt="MVC HR and Department Manager Preview"
+                                    class="project-thumb-img" width="480" height="270" loading="lazy" decoding="async">
+                                <span class="project-badge-tag"><i class="fas fa-sitemap" aria-hidden="true"></i> Decoupled 3-Tier</span>
                                 <div class="project-thumb-overlay">
-                                    <button class="play-video-btn" data-bs-toggle="modal" data-bs-target="#videoModal"
-                                        data-video-id="PLGwa9oQzPw" data-video-title="MVC HR Management Web-App Demo" aria-label="Play Demo Video">
-                                        <i class="fas fa-play"></i>
+                                    <button type="button" class="play-video-btn" data-bs-toggle="modal" data-bs-target="#videoModal"
+                                        data-video-id="PLGwa9oQzPw" data-video-title="MVC HR Management Web-App Demo" aria-label="Play MVC HR Manager Demo Video">
+                                        <i class="fas fa-play" aria-hidden="true"></i>
                                     </button>
                                 </div>
                             </div>
                             <div class="project-body">
-                                <h3 class="project-title">MVC HR & Department Manager</h3>
+                                <h3 class="project-title">MVC HR &amp; Department Manager</h3>
                                 <p class="project-desc">
                                     Enterprise Employee and Department management system strictly separating concerns: DAL (Data Access Layer), BLL (Business Logic Layer), and PL (Presentation Layer). Implements Soft Delete and dynamic English/Arabic localization.
                                 </p>
@@ -665,27 +764,29 @@
                                 </div>
                                 <div class="project-actions">
                                     <a href="https://github.com/FadyTawadrous/MVC-HR-Manager" target="_blank" rel="noopener noreferrer" class="btn-project-action">
-                                        <i class="fab fa-github"></i> GitHub
+                                        <i class="fab fa-github" aria-hidden="true"></i> GitHub
                                     </a>
-                                    <button class="btn-project-action" data-bs-toggle="modal" data-bs-target="#videoModal"
+                                    <button type="button" class="btn-project-action" data-bs-toggle="modal" data-bs-target="#videoModal"
                                         data-video-id="PLGwa9oQzPw" data-video-title="MVC HR Manager Demo">
-                                        <i class="fas fa-play-circle text-primary"></i> Demo
+                                        <i class="fas fa-play-circle text-primary" aria-hidden="true"></i> Demo
                                     </button>
                                 </div>
                             </div>
-                        </div>
+                        </article>
                     </div>
 
                     <!-- Project 5: Angular E-Commerce Frontend -->
                     <div class="col-lg-4 col-md-6 project-item-col" data-category="angular">
-                        <div class="project-card reveal-fade-up delay-2">
+                        <article class="project-card reveal-fade-up delay-2">
                             <div class="project-thumb-container">
-                                <img src="https://img.youtube.com/vi/fl3murEfGBU/hqdefault.jpg" alt="Angular Frontend Thumbnail" class="project-thumb-img" loading="lazy">
-                                <span class="project-badge-tag"><i class="fab fa-angular"></i> Angular 20 Signals</span>
+                                <img src="https://img.youtube.com/vi/fl3murEfGBU/hqdefault.jpg"
+                                    alt="Angular 20 E-Commerce Frontend Preview"
+                                    class="project-thumb-img" width="480" height="270" loading="lazy" decoding="async">
+                                <span class="project-badge-tag"><i class="fab fa-angular" aria-hidden="true"></i> Angular 20 Signals</span>
                                 <div class="project-thumb-overlay">
-                                    <button class="play-video-btn" data-bs-toggle="modal" data-bs-target="#videoModal"
-                                        data-video-id="fl3murEfGBU" data-video-title="Angular E-Commerce Frontend Demo" aria-label="Play Demo Video">
-                                        <i class="fas fa-play"></i>
+                                    <button type="button" class="play-video-btn" data-bs-toggle="modal" data-bs-target="#videoModal"
+                                        data-video-id="fl3murEfGBU" data-video-title="Angular E-Commerce Frontend Demo" aria-label="Play Angular E-Commerce Frontend Demo Video">
+                                        <i class="fas fa-play" aria-hidden="true"></i>
                                     </button>
                                 </div>
                             </div>
@@ -703,30 +804,32 @@
                                 </div>
                                 <div class="project-actions">
                                     <a href="https://angularproject-green.vercel.app/home" target="_blank" rel="noopener noreferrer" class="btn-project-action btn-live">
-                                        <i class="fas fa-arrow-up-right-from-square"></i> Live App
+                                        <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live App
                                     </a>
                                     <a href="https://github.com/AbdelrahmanKhalid710/E-Commerce-AngularFinalProject" target="_blank" rel="noopener noreferrer" class="btn-project-action">
-                                        <i class="fab fa-github"></i> GitHub
+                                        <i class="fab fa-github" aria-hidden="true"></i> GitHub
                                     </a>
-                                    <button class="btn-project-action" data-bs-toggle="modal" data-bs-target="#videoModal"
+                                    <button type="button" class="btn-project-action" data-bs-toggle="modal" data-bs-target="#videoModal"
                                         data-video-id="fl3murEfGBU" data-video-title="Angular E-Commerce Frontend Demo">
-                                        <i class="fas fa-play-circle text-primary"></i> Demo
+                                        <i class="fas fa-play-circle text-primary" aria-hidden="true"></i> Demo
                                     </button>
                                 </div>
                             </div>
-                        </div>
+                        </article>
                     </div>
 
                     <!-- Project 6: Memory Game -->
                     <div class="col-lg-4 col-md-6 project-item-col" data-category="angular">
-                        <div class="project-card reveal-fade-up delay-3">
+                        <article class="project-card reveal-fade-up delay-3">
                             <div class="project-thumb-container">
-                                <img src="https://img.youtube.com/vi/78ca-iw8F54/hqdefault.jpg" alt="Memory Game Thumbnail" class="project-thumb-img" loading="lazy">
-                                <span class="project-badge-tag"><i class="fas fa-gamepad"></i> Interactive Game</span>
+                                <img src="https://img.youtube.com/vi/78ca-iw8F54/hqdefault.jpg"
+                                    alt="Interactive Memory Card Game Preview"
+                                    class="project-thumb-img" width="480" height="270" loading="lazy" decoding="async">
+                                <span class="project-badge-tag"><i class="fas fa-gamepad" aria-hidden="true"></i> Interactive Game</span>
                                 <div class="project-thumb-overlay">
-                                    <button class="play-video-btn" data-bs-toggle="modal" data-bs-target="#videoModal"
-                                        data-video-id="78ca-iw8F54" data-video-title="Interactive Memory Game Demo" aria-label="Play Demo Video">
-                                        <i class="fas fa-play"></i>
+                                    <button type="button" class="play-video-btn" data-bs-toggle="modal" data-bs-target="#videoModal"
+                                        data-video-id="78ca-iw8F54" data-video-title="Interactive Memory Game Demo" aria-label="Play Interactive Memory Game Demo Video">
+                                        <i class="fas fa-play" aria-hidden="true"></i>
                                     </button>
                                 </div>
                             </div>
@@ -744,18 +847,18 @@
                                 </div>
                                 <div class="project-actions">
                                     <a href="https://fadytawadrous.github.io/memory-game/" target="_blank" rel="noopener noreferrer" class="btn-project-action btn-live">
-                                        <i class="fas fa-arrow-up-right-from-square"></i> Play Live
+                                        <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Play Live
                                     </a>
                                     <a href="https://github.com/FadyTawadrous/memory-game" target="_blank" rel="noopener noreferrer" class="btn-project-action">
-                                        <i class="fab fa-github"></i> GitHub
+                                        <i class="fab fa-github" aria-hidden="true"></i> GitHub
                                     </a>
-                                    <button class="btn-project-action" data-bs-toggle="modal" data-bs-target="#videoModal"
+                                    <button type="button" class="btn-project-action" data-bs-toggle="modal" data-bs-target="#videoModal"
                                         data-video-id="78ca-iw8F54" data-video-title="Memory Game Demo">
-                                        <i class="fas fa-play-circle text-primary"></i> Demo
+                                        <i class="fas fa-play-circle text-primary" aria-hidden="true"></i> Demo
                                     </button>
                                 </div>
                             </div>
-                        </div>
+                        </article>
                     </div>
 
                 </div>
@@ -769,7 +872,7 @@
             <div class="container">
                 <div class="section-header text-center reveal-fade-up">
                     <span class="section-subtitle">Academic Credentials</span>
-                    <h2 class="section-title">Education & Certifications</h2>
+                    <h2 class="section-title">Education &amp; Certifications</h2>
                     <p class="mx-auto" style="max-width: 640px;">
                         Solid computer engineering fundamentals backed by industry-standard full-stack credentials.
                     </p>
@@ -780,11 +883,11 @@
                     <div class="col-lg-6">
                         <div class="edu-card reveal-fade-up delay-1">
                             <div class="edu-icon-badge">
-                                <i class="fas fa-university"></i>
+                                <i class="fas fa-university" aria-hidden="true"></i>
                             </div>
                             <span class="timeline-date">2016 – 2021</span>
-                            <h4 class="fw-bold mb-2">Bachelor's Degree in Computer Engineering</h4>
-                            <h6 class="text-primary fw-semibold mb-3">Faculty of Engineering, Helwan University, Cairo, Egypt</h6>
+                            <h3 class="h4 fw-bold mb-2">Bachelor's Degree in Computer Engineering</h3>
+                            <h4 class="h6 text-primary fw-semibold mb-3">Faculty of Engineering, Helwan University, Cairo, Egypt</h4>
                             <p class="mb-0 text-muted">
                                 Comprehensive five-year engineering curriculum covering data structures, object-oriented design, algorithm analysis, operating systems, distributed architectures, database management, and computer networks.
                             </p>
@@ -795,11 +898,11 @@
                     <div class="col-lg-6">
                         <div class="edu-card reveal-fade-up delay-2">
                             <div class="edu-icon-badge" style="background: rgba(16, 185, 129, 0.12); color: #10b981;">
-                                <i class="fas fa-certificate"></i>
+                                <i class="fas fa-certificate" aria-hidden="true"></i>
                             </div>
                             <span class="timeline-date">02 / 2025 – Present</span>
-                            <h4 class="fw-bold mb-2">Microsoft Full-Stack Developer Professional Certificate</h4>
-                            <h6 class="text-success fw-semibold mb-3">Coursera & Microsoft</h6>
+                            <h3 class="h4 fw-bold mb-2">Microsoft Full-Stack Developer Professional Certificate</h3>
+                            <h4 class="h6 text-success fw-semibold mb-3">Coursera &amp; Microsoft</h4>
                             <p class="mb-0 text-muted">
                                 Validating advanced competency in designing and deploying scalable, secure enterprise solutions with .NET Core, implementing cloud deployment patterns, and adhering to strict maintainability standards.
                             </p>
@@ -827,21 +930,21 @@
                     <!-- Direct Contact Details & Quick Copy -->
                     <div class="col-lg-5">
                         <div class="contact-card h-100 reveal-fade-up delay-1">
-                            <h4 class="fw-bold mb-4">Direct Contact Information</h4>
+                            <h3 class="h4 fw-bold mb-4">Direct Contact Information</h3>
 
                             <!-- Email -->
                             <div class="contact-quick-item">
                                 <div class="contact-item-left">
                                     <div class="contact-item-icon">
-                                        <i class="fas fa-envelope"></i>
+                                        <i class="fas fa-envelope" aria-hidden="true"></i>
                                     </div>
                                     <div>
                                         <div class="small text-muted">Email Address</div>
-                                        <div class="fw-bold text-body">fadytawadrous3@gmail.com</div>
+                                        <div class="fw-bold text-body text-break">fadytawadrous3@gmail.com</div>
                                     </div>
                                 </div>
-                                <button class="btn-copy-chip copy-btn" data-copy="fadytawadrous3@gmail.com" data-label="Email address copied!">
-                                    <i class="far fa-copy"></i> Copy
+                                <button type="button" class="btn-copy-chip copy-btn" data-copy="fadytawadrous3@gmail.com" data-label="Email address copied!">
+                                    <i class="far fa-copy" aria-hidden="true"></i> <span>Copy</span>
                                 </button>
                             </div>
 
@@ -849,15 +952,15 @@
                             <div class="contact-quick-item">
                                 <div class="contact-item-left">
                                     <div class="contact-item-icon" style="background: rgba(16, 185, 129, 0.12); color: #10b981;">
-                                        <i class="fas fa-phone"></i>
+                                        <i class="fas fa-phone" aria-hidden="true"></i>
                                     </div>
                                     <div>
                                         <div class="small text-muted">Phone / WhatsApp</div>
                                         <div class="fw-bold text-body">+20 127 301 8817</div>
                                     </div>
                                 </div>
-                                <button class="btn-copy-chip copy-btn" data-copy="+201273018817" data-label="Phone number copied!">
-                                    <i class="far fa-copy"></i> Copy
+                                <button type="button" class="btn-copy-chip copy-btn" data-copy="+201273018817" data-label="Phone number copied!">
+                                    <i class="far fa-copy" aria-hidden="true"></i> <span>Copy</span>
                                 </button>
                             </div>
 
@@ -865,14 +968,14 @@
                             <div class="contact-quick-item">
                                 <div class="contact-item-left">
                                     <div class="contact-item-icon" style="background: rgba(245, 158, 11, 0.12); color: #f59e0b;">
-                                        <i class="fas fa-location-dot"></i>
+                                        <i class="fas fa-location-dot" aria-hidden="true"></i>
                                     </div>
                                     <div>
                                         <div class="small text-muted">Location</div>
                                         <div class="fw-bold text-body">Cairo, Egypt</div>
                                     </div>
                                 </div>
-                                <span class="badge bg-secondary-subtle text-muted rounded-pill px-3 py-2">Open to Remote / Relocation</span>
+                                <span class="badge bg-secondary-subtle text-muted rounded-pill px-3 py-2">Remote / Relocation</span>
                             </div>
 
                             <!-- Social Direct Connect -->
@@ -881,11 +984,11 @@
                                 <div class="d-flex gap-2">
                                     <a href="https://www.linkedin.com/in/fady-tawadrous-65439a162/" target="_blank" rel="noopener noreferrer"
                                         class="btn btn-action-outline flex-grow-1 justify-content-center">
-                                        <i class="fab fa-linkedin-in text-primary"></i> LinkedIn
+                                        <i class="fab fa-linkedin-in text-primary" aria-hidden="true"></i> LinkedIn
                                     </a>
                                     <a href="https://github.com/FadyTawadrous" target="_blank" rel="noopener noreferrer"
                                         class="btn btn-action-outline flex-grow-1 justify-content-center">
-                                        <i class="fab fa-github"></i> GitHub
+                                        <i class="fab fa-github" aria-hidden="true"></i> GitHub
                                     </a>
                                 </div>
                             </div>
@@ -895,28 +998,28 @@
                     <!-- Quick Message Form -->
                     <div class="col-lg-7">
                         <div class="contact-card reveal-fade-up delay-2">
-                            <h4 class="fw-bold mb-4">Send a Direct Message</h4>
+                            <h3 class="h4 fw-bold mb-4">Send a Direct Message</h3>
                             <form id="contact-form">
                                 <div class="row g-3">
                                     <div class="col-md-6">
                                         <label for="contact-name" class="form-label small fw-semibold text-muted">Your Name</label>
-                                        <input type="text" class="form-control form-control-custom" id="contact-name" placeholder="John Doe" required>
+                                        <input type="text" class="form-control form-control-custom" id="contact-name" name="name" autocomplete="name" placeholder="John Doe" required>
                                     </div>
                                     <div class="col-md-6">
                                         <label for="contact-email" class="form-label small fw-semibold text-muted">Your Email</label>
-                                        <input type="email" class="form-control form-control-custom" id="contact-email" placeholder="john@example.com" required>
+                                        <input type="email" class="form-control form-control-custom" id="contact-email" name="email" autocomplete="email" placeholder="john@example.com" required>
                                     </div>
                                     <div class="col-12">
                                         <label for="contact-subject" class="form-label small fw-semibold text-muted">Subject</label>
-                                        <input type="text" class="form-control form-control-custom" id="contact-subject" placeholder="Software Engineering Opportunity" required>
+                                        <input type="text" class="form-control form-control-custom" id="contact-subject" name="subject" placeholder="Software Engineering Opportunity" required>
                                     </div>
                                     <div class="col-12">
                                         <label for="contact-message" class="form-label small fw-semibold text-muted">Message</label>
-                                        <textarea class="form-control form-control-custom" id="contact-message" rows="5" placeholder="Hi Fady, I came across your portfolio and would love to discuss a project / role..." required></textarea>
+                                        <textarea class="form-control form-control-custom" id="contact-message" name="message" rows="5" placeholder="Hi Fady, I came across your portfolio and would love to discuss a project / role..." required></textarea>
                                     </div>
                                     <div class="col-12 pt-2">
                                         <button type="submit" class="btn-action-primary w-100 justify-content-center py-3">
-                                            <i class="fas fa-paper-plane"></i> Send Message via Email
+                                            <i class="fas fa-paper-plane" aria-hidden="true"></i> Send Message via Email
                                         </button>
                                     </div>
                                 </div>
@@ -936,7 +1039,7 @@
         <div class="container">
             <div class="row align-items-center gy-4">
                 <div class="col-md-6 text-center text-md-start">
-                    <div class="brand-logo mb-2">
+                    <div class="brand-logo justify-content-center justify-content-md-start mb-2">
                         <span>Fady</span><span class="brand-dot">.dev</span>
                     </div>
                     <p class="small text-muted mb-0">
@@ -944,11 +1047,12 @@
                     </p>
                 </div>
                 <div class="col-md-6 text-center text-md-end">
-                    <div class="d-flex justify-content-center justify-content-md-end gap-3 mb-2">
+                    <div class="d-flex flex-wrap justify-content-center justify-content-md-end gap-3 mb-2">
                         <a href="#home" class="small text-muted">Home</a>
                         <a href="#about" class="small text-muted">About</a>
+                        <a href="#experience" class="small text-muted">Experience</a>
                         <a href="#projects" class="small text-muted">Projects</a>
-                        <a href="Fady-Tawadrous-Ayoub-Resume.pdf" target="_blank" class="small text-muted">Resume PDF</a>
+                        <a href="Fady-Tawadrous-Ayoub-Resume.pdf" target="_blank" rel="noopener noreferrer" class="small text-muted">Resume PDF</a>
                     </div>
                     <div class="small text-muted">
                         &copy; <span id="current-year"></span> Fady Tawadrous Ayoub. All rights reserved.
@@ -966,9 +1070,16 @@
             <div class="modal-content modal-content-glass">
                 <div class="modal-header modal-header-glass">
                     <h5 class="modal-title text-white fw-bold d-flex align-items-center gap-2" id="videoModalTitle">
-                        <i class="fab fa-youtube text-danger"></i> Project Demo
+                        <i class="fab fa-youtube text-danger" aria-hidden="true"></i>
+                        <span id="videoModalTitleText">Project Demo</span>
                     </h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <div class="d-flex align-items-center gap-3">
+                        <a id="videoModalYoutubeLink" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 small">
+                            <i class="fas fa-arrow-up-right-from-square me-1" aria-hidden="true"></i> YouTube
+                        </a>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close modal"></button>
+                    </div>
                 </div>
                 <div class="modal-body p-0">
                     <div class="ratio ratio-16x9">
@@ -983,13 +1094,13 @@
 
     <!-- Toast Notification for One-Click Actions -->
     <div id="toast-notification" role="status" aria-live="polite">
-        <i class="fas fa-check-circle text-success"></i>
+        <i class="fas fa-check-circle text-success" aria-hidden="true"></i>
         <span id="toast-message">Copied to clipboard!</span>
     </div>
 
     <!-- Back to Top FAB -->
-    <button id="back-to-top" aria-label="Back to top">
-        <i class="fas fa-chevron-up"></i>
+    <button id="back-to-top" type="button" aria-label="Back to top">
+        <i class="fas fa-chevron-up" aria-hidden="true"></i>
     </button>
 
     <!-- Scripts: Bootstrap 5.3.3 Bundle + Custom Interactive Script -->
