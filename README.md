@@ -1,45 +1,37 @@
 # Fady Tawadrous Ayoub — Developer Portfolio
 
-A modern, high-performance developer portfolio website engineered for **Fady Tawadrous Ayoub**, a **.NET Full-Stack Developer & Software Engineer**.
+Personal portfolio website for **Fady Tawadrous Ayoub**, a **.NET Full-Stack Developer & Computer Engineer**.
 
 ---
 
-## 🌟 Key Features & Redesign Highlights
+## Highlights
 
-- 🌓 **Dynamic Theme Engine**: Seamless toggle between Dark and Light mode with localStorage persistence, synchronized with browser/OS system preferences (`prefers-color-scheme`).
-- ⚡ **High-Performance Lazy Video Modals**: Replaced heavy upfront YouTube iframes with high-resolution poster previews and on-demand modal playback, dramatically improving initial page load times and Core Web Vitals.
-- 🎯 **Interactive Project Filtering**: Instant categorization (`All`, `.NET & Full-Stack`, `Angular & Frontend`, `Cloud & WebAssembly`) with smooth fade/scale transitions.
-- 📜 **Full Career & Academic Timeline**: Showcasing full-stack roles at Travel Solutions Egypt, ITI Intensive Code Camp, Computer Engineering B.Sc. at Helwan University, and Microsoft Professional Certificate.
-- 📋 **One-Click Clipboard Copy**: Click-to-copy email and phone number with animated toast notification feedback.
-- 💎 **Modern Neo-Glassmorphic Aesthetics**: Built with Bootstrap 5.3.3, FontAwesome 6, Google Fonts (`Space Grotesk` & `Plus Jakarta Sans`), glowing tech badges, reading progress bar, and floating back-to-top button.
-
----
-
-## 🛠️ Tech Stack
-
-- **Markup & Semantics**: HTML5 with semantic tags and accessible ARIA attributes
-- **Styling**: Modern CSS3 (CSS Custom Properties, Flexbox, CSS Grid, Glassmorphic backdrop filters)
-- **Frameworks & Icons**: [Bootstrap 5.3.3](https://getbootstrap.com/), [FontAwesome 6.5.2](https://fontawesome.com/)
-- **Scripting**: Modern Vanilla JavaScript (ES6+, zero runtime dependencies)
+- **Architectural Minimalist Design**: Obsidian & Teal dark mode paired with a high-contrast Paper Alabaster light mode, monospace technical indices, and subtle dot-grid framing.
+- **Theme Engine with Live OS Sync**: Automatically follows system dark/light preference (`prefers-color-scheme`) until the user explicitly toggles, with zero flash of wrong theme on load.
+- **Lazy On-Demand Video Demos**: Project cards render lightweight YouTube thumbnails and load embedded players only when clicked, keeping initial load fast.
+- **Interactive Category Filtering**: Instant filtering across `All`, `.NET & Full-Stack`, `Angular & Frontend`, and `WebAssembly & Cloud` with zero layout-jump glitches.
+- **Recruiter-Friendly Contact UX**: One-click clipboard copy for email & phone, plus a message composer supporting both default email apps (`mailto:`) and Gmail web compose.
+- **Responsive & Accessible**: Built for mobile, tablet, and desktop screens with keyboard navigation, skip links, focus rings, ARIA labels, and `prefers-reduced-motion` support.
 
 ---
 
-## 🚀 How to Run Locally
+## Tech Stack
 
-You can preview the website by simply opening `index.html` in any modern web browser, or serving it with a local development server:
+- **HTML5**: Semantic landmarks, Open Graph, Twitter Cards, and JSON-LD structured data
+- **CSS3**: Custom properties, fluid `clamp()` typography, CSS Grid, and responsive breakpoints
+- **Bootstrap 5.3.3 & FontAwesome 6.5.2 Free**: Grid utilities, modal/collapse primitives, and crisp icons
+- **Vanilla JavaScript (ES6+)**: Zero runtime framework overhead
+
+---
+
+## Preview Locally
+
+Open `index.html` directly in a browser, or run a local static server:
 
 ```bash
-# Using VS Code Live Server extension, or:
-# Python 3
-python -m http.server 8080
-
-# Or Node.js
 npx serve .
 ```
 
-Then visit `http://localhost:8080` in your browser.
+## Resume
 
----
-
-## 📄 Resume Reference
-The portfolio directly references and links to [`Fady-Tawadrous-Ayoub-Resume.pdf`](./Fady-Tawadrous-Ayoub-Resume.pdf) for direct viewing and downloading.
+The portfolio links directly to [`Fady-Tawadrous-Ayoub-Resume.pdf`](./Fady-Tawadrous-Ayoub-Resume.pdf).

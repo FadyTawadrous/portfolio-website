@@ -1,100 +1,137 @@
 /**
  * Fady Tawadrous Ayoub — Portfolio Interactive Engine
- * Theme switching, lazy video modals, project filters, copy-to-clipboard & scroll animations.
+ * Handles theme switching (with live OS sync), scroll spy, project filtering,
+ * lazy YouTube demo modal, clipboard copy, and direct email/Gmail composition.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+    const htmlEl = document.documentElement;
 
-    /* ==========================================================================
-       1. Theme Engine (Dark / Light Mode with Local Storage & System Fallback)
-       ========================================================================== */
+    /* ======================================================================
+       1. Theme Engine (Preserves OS Auto-Sync Until User Explicitly Toggles)
+       ====================================================================== */
     const themeToggleBtns = document.querySelectorAll('.btn-theme-toggle');
-    const htmlElement = document.documentElement;
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+    const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
-    const getPreferredTheme = () => {
-        const storedTheme = localStorage.getItem('portfolio-theme');
-        if (storedTheme) {
-            return storedTheme;
+    const applyTheme = (theme, persist = false) => {
+        htmlEl.setAttribute('data-theme', theme);
+        htmlEl.setAttribute('data-bs-theme', theme);
+
+        if (persist) {
+            try {
+                localStorage.setItem('portfolio-theme', theme);
+            } catch (e) {
+                // Ignore storage restrictions
+            }
         }
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    };
-
-    const setTheme = (theme) => {
-        htmlElement.setAttribute('data-theme', theme);
-        htmlElement.setAttribute('data-bs-theme', theme);
-        localStorage.setItem('portfolio-theme', theme);
 
         if (metaThemeColor) {
-            metaThemeColor.setAttribute('content', theme === 'dark' ? '#090d16' : '#f8fafc');
+            metaThemeColor.setAttribute('content', theme === 'dark' ? '#0a0d12' : '#fafbfc');
         }
 
-        themeToggleBtns.forEach(btn => {
+        themeToggleBtns.forEach((btn) => {
             const icon = btn.querySelector('i');
-            if (theme === 'dark') {
-                if (icon) icon.className = 'fas fa-sun';
-                btn.setAttribute('aria-label', 'Switch to light mode');
-            } else {
-                if (icon) icon.className = 'fas fa-moon';
-                btn.setAttribute('aria-label', 'Switch to dark mode');
+            const isDark = theme === 'dark';
+            if (icon) {
+                icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
             }
+            btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+            btn.setAttribute('title', isDark ? 'Switch to light theme' : 'Switch to dark theme');
         });
     };
 
-    // Initialize Theme
-    const currentTheme = getPreferredTheme();
-    setTheme(currentTheme);
+    const getStoredTheme = () => {
+        try {
+            return localStorage.getItem('portfolio-theme');
+        } catch (e) {
+            return null;
+        }
+    };
 
-    // Toggle on Click for all theme buttons
-    themeToggleBtns.forEach(btn => {
+    const initialTheme = getStoredTheme() || (colorSchemeQuery.matches ? 'dark' : 'light');
+    applyTheme(initialTheme, false);
+
+    themeToggleBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-            const activeTheme = htmlElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            setTheme(activeTheme);
+            const nextTheme = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            applyTheme(nextTheme, true);
         });
     });
 
-    // React to system preference changes if user hasn't set explicit choice
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-        if (!localStorage.getItem('portfolio-theme')) {
-            setTheme(e.matches ? 'dark' : 'light');
+    colorSchemeQuery.addEventListener('change', (e) => {
+        if (!getStoredTheme()) {
+            applyTheme(e.matches ? 'dark' : 'light', false);
         }
     });
 
-    /* ==========================================================================
-       2. Scroll Progress Bar & Navbar Sticking
-       ========================================================================== */
+    /* ======================================================================
+       2. Unified Scroll Handler (Progress Bar, Navbar, Back-to-Top, Scroll Spy)
+       ====================================================================== */
     const progressBar = document.getElementById('scroll-progress');
     const navbar = document.getElementById('navbar');
     const backToTopBtn = document.getElementById('back-to-top');
+    const navLinks = Array.from(document.querySelectorAll('.site-nav .nav-link'));
+    const trackedSections = Array.from(document.querySelectorAll('main section[id]')).filter(
+        (sec) => sec.id !== 'home'
+    );
 
-    const handleScrollMetrics = () => {
-        const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
-        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+    let scrollTicking = false;
+
+    const updateOnScroll = () => {
+        const scrollY = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = maxScroll > 0 ? Math.min(100, (scrollY / maxScroll) * 100) : 0;
 
         if (progressBar) {
-            progressBar.style.width = scrolled + '%';
+            progressBar.style.width = `${progress}%`;
         }
 
         if (navbar) {
-            if (winScroll > 30) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
+            navbar.classList.toggle('scrolled', scrollY > 24);
         }
 
         if (backToTopBtn) {
-            if (winScroll > 450) {
-                backToTopBtn.classList.add('visible');
-            } else {
-                backToTopBtn.classList.remove('visible');
+            backToTopBtn.classList.toggle('visible', scrollY > 420);
+        }
+
+        // Scroll spy: select the last section whose top has passed the trigger line,
+        // or the final section when scrolled to the bottom of the page.
+        let activeId = '';
+        const atBottom = maxScroll > 0 && scrollY >= maxScroll - 32;
+
+        if (atBottom && trackedSections.length > 0) {
+            activeId = trackedSections[trackedSections.length - 1].id;
+        } else {
+            const triggerLine = scrollY + 140;
+            for (const section of trackedSections) {
+                if (triggerLine >= section.offsetTop) {
+                    activeId = section.id;
+                }
             }
         }
+
+        navLinks.forEach((link) => {
+            const isActive = activeId !== '' && link.getAttribute('href') === `#${activeId}`;
+            link.classList.toggle('active', isActive);
+            if (isActive) {
+                link.setAttribute('aria-current', 'location');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+
+        scrollTicking = false;
     };
 
-    window.addEventListener('scroll', handleScrollMetrics, { passive: true });
-    handleScrollMetrics();
+    window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+            window.requestAnimationFrame(updateOnScroll);
+            scrollTicking = true;
+        }
+    }, { passive: true });
+
+    updateOnScroll();
 
     if (backToTopBtn) {
         backToTopBtn.addEventListener('click', () => {
@@ -102,235 +139,254 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    /* ==========================================================================
-       3. Smooth Scrolling for Navigation Links & Active State Spy
-       ========================================================================== */
-    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
-    const sections = document.querySelectorAll('section[id]');
-
-    window.addEventListener('scroll', () => {
-        let currentSectionId = '';
-        const scrollPosition = window.scrollY + 200;
-
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.offsetHeight;
-            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                currentSectionId = section.getAttribute('id');
-            }
-        });
-
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${currentSectionId}`) {
-                link.classList.add('active');
-            }
-        });
-    }, { passive: true });
-
-    // Close mobile nav offcanvas / collapse when clicking a link
+    // Close mobile menu on link click or Escape key
     const navbarCollapse = document.getElementById('navbarNav');
-    navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            if (navbarCollapse && navbarCollapse.classList.contains('show')) {
-                const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
-                if (bsCollapse) {
-                    bsCollapse.hide();
-                }
-            }
-        });
+    const closeMobileNav = () => {
+        if (navbarCollapse && navbarCollapse.classList.contains('show') && window.bootstrap) {
+            const instance = bootstrap.Collapse.getInstance(navbarCollapse) || new bootstrap.Collapse(navbarCollapse, { toggle: false });
+            instance.hide();
+        }
+    };
+
+    navLinks.forEach((link) => link.addEventListener('click', closeMobileNav));
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeMobileNav();
+        }
     });
 
-    /* ==========================================================================
-       4. Projects Filter System (Race-Condition Safe & Accessible)
-       ========================================================================== */
-    const filterButtons = document.querySelectorAll('.btn-filter');
-    const projectCards = document.querySelectorAll('.project-item-col');
-    const filterTimeouts = new Map();
+    /* ======================================================================
+       3. Project Filtering (Instant Reflow, Zero Layout-Snap Race Conditions)
+       ====================================================================== */
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('#projects-grid .project-card');
 
-    filterButtons.forEach(button => {
+    filterButtons.forEach((button) => {
         button.addEventListener('click', () => {
-            filterButtons.forEach(btn => {
-                btn.classList.remove('active');
-                btn.setAttribute('aria-pressed', 'false');
+            const filter = button.getAttribute('data-filter');
+
+            filterButtons.forEach((btn) => {
+                const isSelected = btn === button;
+                btn.classList.toggle('active', isSelected);
+                btn.setAttribute('aria-pressed', String(isSelected));
             });
-            button.classList.add('active');
-            button.setAttribute('aria-pressed', 'true');
 
-            const filterValue = button.getAttribute('data-filter');
+            projectCards.forEach((card) => {
+                const categories = (card.getAttribute('data-category') || '').split(/\s+/);
+                const matches = filter === 'all' || categories.includes(filter);
 
-            projectCards.forEach(card => {
-                // Cancel any pending timeout for this card to prevent rapid-click race conditions
-                if (filterTimeouts.has(card)) {
-                    clearTimeout(filterTimeouts.get(card));
-                    filterTimeouts.delete(card);
-                }
-
-                const categories = (card.getAttribute('data-category') || '').split(' ');
-                const isMatch = filterValue === 'all' || categories.includes(filterValue);
-
-                // Ensure inner reveal element is active so filtered cards never appear invisible
-                const innerCard = card.querySelector('.reveal-fade-up');
-                if (innerCard) {
-                    innerCard.classList.add('active');
-                }
-
-                if (isMatch) {
-                    card.style.display = 'block';
-                    const t = setTimeout(() => {
-                        card.style.opacity = '1';
-                        card.style.transform = 'translateY(0) scale(1)';
-                        filterTimeouts.delete(card);
-                    }, 30);
-                    filterTimeouts.set(card, t);
-                } else {
-                    card.style.opacity = '0';
-                    card.style.transform = 'translateY(16px) scale(0.96)';
-                    const t = setTimeout(() => {
-                        card.style.display = 'none';
-                        filterTimeouts.delete(card);
-                    }, 260);
-                    filterTimeouts.set(card, t);
-                }
+                card.classList.add('active');
+                card.classList.toggle('is-hidden', !matches);
             });
         });
     });
 
-    /* ==========================================================================
-       5. High-Performance On-Demand Video Modal
-       ========================================================================== */
-    const videoModalElement = document.getElementById('videoModal');
+    /* ======================================================================
+       4. On-Demand YouTube Video Modal
+       ====================================================================== */
+    const videoModalEl = document.getElementById('videoModal');
     const videoFrame = document.getElementById('videoModalFrame');
-    const videoModalTitleText = document.getElementById('videoModalTitleText');
-    const videoModalYoutubeLink = document.getElementById('videoModalYoutubeLink');
+    const videoTitleText = document.getElementById('videoModalTitleText');
+    const videoYoutubeLink = document.getElementById('videoModalYoutubeLink');
 
-    // Trigger video preview modals
-    document.querySelectorAll('[data-bs-target="#videoModal"]').forEach(trigger => {
-        trigger.addEventListener('click', () => {
+    if (videoModalEl) {
+        videoModalEl.addEventListener('show.bs.modal', (event) => {
+            const trigger = event.relatedTarget;
+            if (!trigger) return;
+
             const videoId = trigger.getAttribute('data-video-id');
-            const videoTitle = trigger.getAttribute('data-video-title');
+            const videoTitle = trigger.getAttribute('data-video-title') || 'Project Demo';
 
-            if (videoModalTitleText) {
-                videoModalTitleText.textContent = videoTitle || 'Project Video Demo';
+            if (videoTitleText) {
+                videoTitleText.textContent = videoTitle;
             }
-
-            if (videoModalYoutubeLink && videoId) {
-                videoModalYoutubeLink.href = `https://www.youtube.com/watch?v=${videoId}`;
+            if (videoYoutubeLink && videoId) {
+                videoYoutubeLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
             }
-
             if (videoFrame && videoId) {
-                videoFrame.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
+                videoFrame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
             }
         });
-    });
 
-    // Clear iframe on modal close to immediately halt audio/playback
-    if (videoModalElement) {
-        videoModalElement.addEventListener('hidden.bs.modal', () => {
+        videoModalEl.addEventListener('hidden.bs.modal', () => {
             if (videoFrame) {
                 videoFrame.src = '';
             }
         });
     }
 
-    /* ==========================================================================
-       6. One-Click Clipboard Copying & Toast + Button Feedback
-       ========================================================================== */
+    /* ======================================================================
+       5. Toast Notification & Clipboard Copy
+       ====================================================================== */
     const toast = document.getElementById('toast-notification');
     const toastMessage = document.getElementById('toast-message');
-    let toastTimeout;
+    let toastTimer;
 
     const showToast = (message) => {
         if (!toast) return;
         if (toastMessage) toastMessage.textContent = message;
         toast.classList.add('show');
-        clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
             toast.classList.remove('show');
-        }, 3200);
+        }, 2800);
     };
 
-    document.querySelectorAll('.copy-btn').forEach(btn => {
+    const copyText = async (text) => {
+        try {
+            await navigator.clipboard.writeText(text);
+            return true;
+        } catch (err) {
+            const input = document.createElement('textarea');
+            input.value = text;
+            input.setAttribute('readonly', '');
+            input.style.position = 'fixed';
+            input.style.opacity = '0';
+            document.body.appendChild(input);
+            input.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(input);
+            return ok;
+        }
+    };
+
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
         const originalHtml = btn.innerHTML;
-        let btnTimeout;
+        let resetTimer;
 
         btn.addEventListener('click', async (e) => {
             e.preventDefault();
-            const textToCopy = btn.getAttribute('data-copy');
+            const text = btn.getAttribute('data-copy');
             const label = btn.getAttribute('data-label') || 'Copied to clipboard!';
+            if (!text) return;
 
-            if (textToCopy) {
-                try {
-                    await navigator.clipboard.writeText(textToCopy);
-                } catch (err) {
-                    const tempInput = document.createElement('input');
-                    tempInput.value = textToCopy;
-                    document.body.appendChild(tempInput);
-                    tempInput.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(tempInput);
-                }
+            await copyText(text);
+            showToast(label);
 
-                showToast(label);
-
-                // Inline button visual state feedback
-                btn.innerHTML = '<i class="fas fa-check text-success" aria-hidden="true"></i> <span class="text-success">Copied!</span>';
-                clearTimeout(btnTimeout);
-                btnTimeout = setTimeout(() => {
-                    btn.innerHTML = originalHtml;
-                }, 2000);
-            }
+            btn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> <span>Copied</span>';
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(() => {
+                btn.innerHTML = originalHtml;
+            }, 1800);
         });
     });
 
-    /* ==========================================================================
-       7. Interactive Contact Form (Mailto Generator)
-       ========================================================================== */
+    /* ======================================================================
+       6. Contact Form (Email App + Gmail Web Fallback, Preserves Input)
+       ====================================================================== */
     const contactForm = document.getElementById('contact-form');
+    const gmailBtn = document.getElementById('gmail-compose-btn');
+    const recipientEmail = 'fadytawadrous3@gmail.com';
+
+    const validateAndReadForm = () => {
+        if (!contactForm) return null;
+        const fields = [
+            document.getElementById('contact-name'),
+            document.getElementById('contact-email'),
+            document.getElementById('contact-subject'),
+            document.getElementById('contact-message')
+        ];
+
+        let firstInvalid = null;
+        fields.forEach((field) => {
+            if (!field) return;
+            const valid = field.checkValidity() && field.value.trim().length > 0;
+            field.classList.toggle('is-invalid', !valid);
+            if (!valid && !firstInvalid) firstInvalid = field;
+        });
+
+        if (firstInvalid) {
+            firstInvalid.focus();
+            showToast('Please fill in all required fields.');
+            return null;
+        }
+
+        const name = fields[0].value.trim();
+        const email = fields[1].value.trim();
+        const subject = fields[2].value.trim();
+        const message = fields[3].value.trim();
+
+        return {
+            subject: `${subject} — from ${name}`,
+            body: `From: ${name} (${email})\n\n${message}`
+        };
+    };
+
     if (contactForm) {
+        contactForm.querySelectorAll('.field-input').forEach((input) => {
+            input.addEventListener('input', () => input.classList.remove('is-invalid'));
+        });
+
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const name = document.getElementById('contact-name')?.value || '';
-            const email = document.getElementById('contact-email')?.value || '';
-            const subject = document.getElementById('contact-subject')?.value || 'Portfolio Inquiry';
-            const message = document.getElementById('contact-message')?.value || '';
+            const data = validateAndReadForm();
+            if (!data) return;
 
-            const mailtoUrl = `mailto:fadytawadrous3@gmail.com?subject=${encodeURIComponent(subject + ' - from ' + name)}&body=${encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + message)}`;
+            const mailtoUrl = `mailto:${recipientEmail}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(data.body)}`;
             window.location.href = mailtoUrl;
-
-            showToast('Opening your email client...');
-            contactForm.reset();
+            showToast('Opening your default email app...');
         });
     }
 
-    /* ==========================================================================
-       8. Scroll Reveal Animation (Intersection Observer)
-       ========================================================================== */
+    if (gmailBtn) {
+        gmailBtn.addEventListener('click', () => {
+            const data = validateAndReadForm();
+            if (!data) return;
+
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipientEmail)}&su=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(data.body)}`;
+            window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+            showToast('Opening Gmail compose...');
+        });
+    }
+
+    /* ======================================================================
+       7. Scroll Reveal Animation (Fast Pre-Trigger + Instant Anchor Reveal)
+       ====================================================================== */
+    const revealEls = document.querySelectorAll('.reveal-up');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (prefersReducedMotion) {
-        document.querySelectorAll('.reveal-fade-up').forEach(el => el.classList.add('active'));
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('active'));
     } else {
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach((entry) => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('active');
-                    observer.unobserve(entry.target);
+                    obs.unobserve(entry.target);
                 }
             });
         }, {
-            threshold: 0.12,
-            rootMargin: '0px 0px -40px 0px'
+            threshold: 0.01,
+            rootMargin: '0px 0px 80px 0px'
         });
 
-        document.querySelectorAll('.reveal-fade-up').forEach(el => {
-            revealObserver.observe(el);
+        revealEls.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight + 60) {
+                el.classList.add('active');
+            } else {
+                observer.observe(el);
+            }
+        });
+
+        // Ensure clicking any in-page anchor reveals target section content immediately
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+            anchor.addEventListener('click', () => {
+                const targetId = anchor.getAttribute('href').slice(1);
+                const target = targetId ? document.getElementById(targetId) : null;
+                if (target) {
+                    target.querySelectorAll('.reveal-up').forEach((el) => {
+                        el.classList.add('active');
+                        observer.unobserve(el);
+                    });
+                }
+            });
         });
     }
 
-    /* ==========================================================================
-       9. Dynamic Current Year
-       ========================================================================== */
+    /* ======================================================================
+       8. Dynamic Copyright Year
+       ====================================================================== */
     const yearSpan = document.getElementById('current-year');
     if (yearSpan) {
         yearSpan.textContent = new Date().getFullYear();
