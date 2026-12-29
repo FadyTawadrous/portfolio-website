@@ -1,23 +1,26 @@
 /* ==========================================================================
    Fady Tawadrous Ayoub — Portfolio
-   "Spec sheet" editorial style: warm paper, ink, one accent (.NET purple),
+   "Spec sheet" editorial style: crisp studio graphite, electric cyan accent,
    serif display type, monospace labels, hairline rules instead of cards.
    ========================================================================== */
 
 /* ---------- Tokens ---------- */
 :root {
-    --bg: #f5f3ee;
-    --bg-elev: #fbfaf7;
-    --ink: #17161b;
-    --ink-2: #47454f;
-    --ink-3: #6b6873;
-    --line: rgba(23, 22, 27, 0.12);
-    --line-strong: rgba(23, 22, 27, 0.3);
-    --accent: #512bd4;          /* .NET brand purple */
+    color-scheme: light;
+
+    --bg: #fafafa;
+    --bg-elev: #ffffff;
+    --ink: #111315;
+    --ink-2: #525866;
+    --ink-3: #646b7a;
+    --line: rgba(17, 19, 21, 0.11);
+    --line-strong: rgba(17, 19, 21, 0.26);
+    --accent: #027bb8;          /* Electric Cyan */
     --accent-ink: #ffffff;
-    --accent-soft: rgba(81, 43, 212, 0.09);
-    --frame: #e7e1d5;           /* portrait backdrop */
-    --ok: #1f8a4c;
+    --accent-soft: rgba(2, 123, 184, 0.09);
+    --frame: #e4e7ec;           /* portrait backdrop */
+    --ok: #16a34a;
+    --danger: #dc2626;
 
     --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
     --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -29,18 +32,43 @@
 }
 
 [data-theme="dark"] {
-    --bg: #111015;
-    --bg-elev: #19181e;
-    --ink: #ecebe6;
-    --ink-2: #b6b3bd;
-    --ink-3: #8b8894;
-    --line: rgba(236, 235, 230, 0.12);
-    --line-strong: rgba(236, 235, 230, 0.3);
-    --accent: #a48dff;
-    --accent-ink: #111015;
-    --accent-soft: rgba(164, 141, 255, 0.12);
-    --frame: #d6cfc1;
+    color-scheme: dark;
+
+    --bg: #0c0d10;
+    --bg-elev: #15171c;
+    --ink: #f1f3f5;
+    --ink-2: #a0a7b4;
+    --ink-3: #838a99;
+    --line: rgba(241, 243, 245, 0.11);
+    --line-strong: rgba(241, 243, 245, 0.26);
+    --accent: #38bdf8;
+    --accent-ink: #08121a;
+    --accent-soft: rgba(56, 189, 248, 0.13);
+    --frame: #d0d5dd;
     --ok: #4ade80;
+    --danger: #f87171;
+}
+
+/* ---------- Theme transition (zero-lag GPU swap) ---------- */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+    transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+    z-index: 1;
+}
+
+::view-transition-new(root) {
+    z-index: 2;
 }
 
 /* ---------- Base ---------- */
@@ -57,7 +85,6 @@ body {
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 ::selection {
@@ -225,7 +252,7 @@ em {
     -webkit-backdrop-filter: saturate(140%) blur(12px);
     backdrop-filter: saturate(140%) blur(12px);
     border-bottom: 1px solid transparent;
-    transition: border-color 0.3s ease, background-color 0.3s ease;
+    transition: border-color 0.2s ease;
 }
 
 .site-header.scrolled {
@@ -485,7 +512,8 @@ em {
     height: 118px;
     left: -44px;
     bottom: 64px;
-    filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.15));
+    border-radius: 50%;
+    box-shadow: 0 10px 26px -6px rgba(12, 13, 16, 0.24);
 }
 
 .badge-bg {
@@ -498,6 +526,7 @@ em {
     letter-spacing: 1.55px;
     fill: var(--accent-ink);
     transform-origin: 60px 60px;
+    will-change: transform;
     animation: spin 28s linear infinite;
 }
 
@@ -915,11 +944,11 @@ em {
 
 /* Code card: always dark, like an editor */
 .code-card {
-    background: #1a1920;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: #111318;
+    border: 1px solid rgba(241, 243, 245, 0.09);
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 24px 48px -24px rgba(23, 22, 27, 0.45);
+    box-shadow: 0 24px 48px -24px rgba(12, 13, 16, 0.48);
 }
 
 .code-head {
@@ -927,7 +956,7 @@ em {
     align-items: center;
     gap: 14px;
     padding: 12px 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid rgba(241, 243, 245, 0.08);
 }
 
 .code-dots {
@@ -939,13 +968,13 @@ em {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.16);
+    background: rgba(241, 243, 245, 0.18);
 }
 
 .code-file {
     font-family: var(--font-mono);
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(241, 243, 245, 0.58);
 }
 
 .code-body {
@@ -954,14 +983,14 @@ em {
     font-family: var(--font-mono);
     font-size: 13px;
     line-height: 1.75;
-    color: #e4e1ea;
+    color: #e6eaf0;
     overflow-x: auto;
     white-space: pre;
 }
 
-.code-body .k { color: #b9a6ff; }
-.code-body .t { color: #7fd6c2; }
-.code-body .s { color: #f0c48f; }
+.code-body .k { color: #38bdf8; }
+.code-body .t { color: #6ee7b7; }
+.code-body .s { color: #fcd34d; }
 
 /* Principles */
 .principles {
@@ -1151,8 +1180,8 @@ em {
 .field .is-invalid,
 .field input.is-invalid,
 .field textarea.is-invalid {
-    border-bottom-color: #d14343;
-    box-shadow: 0 1px 0 0 #d14343;
+    border-bottom-color: var(--danger);
+    box-shadow: 0 1px 0 0 var(--danger);
 }
 
 .form-actions {

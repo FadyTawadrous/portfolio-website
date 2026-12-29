@@ -9,7 +9,7 @@
     <meta name="description" content="Portfolio of Fady Tawadrous Ayoub, a .NET full-stack developer in Cairo building web applications with ASP.NET Core, Angular, Blazor and SQL Server.">
     <meta name="author" content="Fady Tawadrous Ayoub">
     <meta name="keywords" content="Fady Tawadrous Ayoub, .NET Full-Stack Developer, ASP.NET Core, C#, Angular, Blazor, SQL Server, Entity Framework Core, Cairo Egypt">
-    <meta name="theme-color" content="#f5f3ee">
+    <meta name="theme-color" content="#fafafa">
     <link rel="canonical" href="https://fadytawadrous.github.io/portfolio-website/">
 
     <!-- Open Graph / Social -->
@@ -23,8 +23,8 @@
     <meta name="twitter:description" content="Web applications with ASP.NET Core, Angular, Blazor and SQL Server.">
     <meta name="twitter:image" content="https://fadytawadrous.github.io/portfolio-website/profile.png">
 
-    <!-- Favicon: serif "F" monogram on .NET purple -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23512BD4'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-style='italic' text-anchor='middle' fill='%23fff'%3EF%3C/text%3E%3C/svg%3E">
+    <!-- Favicon: serif "F" monogram on electric cyan -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23027BB8'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-style='italic' text-anchor='middle' fill='%23fff'%3EF%3C/text%3E%3C/svg%3E">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,6 +48,8 @@
                 var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
                 document.documentElement.setAttribute('data-theme', theme);
                 document.documentElement.setAttribute('data-bs-theme', theme);
+                var meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) meta.setAttribute('content', theme === 'dark' ? '#0c0d10' : '#fafafa');
             } catch (e) {}
         })();
     </script>
@@ -90,7 +92,7 @@
                 </a>
 
                 <div class="d-flex align-items-center gap-2 d-lg-none">
-                    <button class="icon-btn theme-toggle" type="button" aria-label="Switch color theme">
+                    <button class="icon-btn theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
                         <i class="fas fa-moon" aria-hidden="true"></i>
                     </button>
                     <button class="icon-btn" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
@@ -108,11 +110,11 @@
                         <li><a class="nav-link" href="#contact"><span class="nav-num">05</span>Contact</a></li>
                     </ul>
                     <div class="nav-actions">
-                        <button class="icon-btn theme-toggle d-none d-lg-inline-flex" type="button" aria-label="Switch color theme">
+                        <button class="icon-btn theme-toggle d-none d-lg-inline-flex" type="button" aria-label="Switch color theme" title="Switch color theme">
                             <i class="fas fa-moon" aria-hidden="true"></i>
                         </button>
                         <a href="Fady-Tawadrous-Ayoub-Resume.pdf" target="_blank" rel="noopener" class="btn-line">
-                            Résumé <i class="fas fa-arrow-down" aria-hidden="true"></i>
+                            Résumé <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
                         </a>
                     </div>
                 </div>
@@ -165,7 +167,7 @@
                     <div class="col-lg-5 reveal delay-1">
                         <figure class="portrait">
                             <div class="portrait-arch">
-                                <img src="profile.png" alt="Portrait of Fady Tawadrous Ayoub" width="380" height="444" fetchpriority="high" decoding="async">
+                                <img src="profile.png" alt="Portrait of Fady Tawadrous Ayoub" width="378" height="444" fetchpriority="high" decoding="async">
                             </div>
 
                             <!-- Rotating circular badge -->
@@ -300,8 +302,10 @@
                             <button type="button" class="project-shot" data-bs-toggle="modal" data-bs-target="#videoModal"
                                 data-video-id="8s-9gYGvvbg" data-video-title="ZeroCloud Studio"
                                 aria-label="Watch the ZeroCloud Studio demo">
-                                <img src="https://img.youtube.com/vi/8s-9gYGvvbg/hqdefault.jpg" alt="ZeroCloud Studio interface"
-                                    width="480" height="360" loading="lazy" decoding="async">
+                                <img src="https://img.youtube.com/vi/8s-9gYGvvbg/maxresdefault.jpg"
+                                    data-fallback="https://img.youtube.com/vi/8s-9gYGvvbg/hqdefault.jpg"
+                                    alt="ZeroCloud Studio interface"
+                                    width="1280" height="720" loading="lazy" decoding="async">
                                 <span class="play-tag"><i class="fas fa-play" aria-hidden="true"></i> Watch demo</span>
                             </button>
                             <div class="project-info">
@@ -312,7 +316,7 @@
                                     with no uploads. Heavy work runs in Web Workers with WebAssembly (Photon, Mediabunny) and WebCodecs.
                                     Usage analytics run on a small serverless pipeline (Cloudflare Workers + KV) that collects no personal data.
                                 </p>
-                                <p class="stack-line">Angular 20 · TypeScript · WebAssembly · WebCodecs · Cloudflare Workers &amp; KV</p>
+                                <p class="stack-line">Angular 20 · TypeScript · WebAssembly · Web Workers · WebCodecs · Cloudflare Workers &amp; KV · Bootstrap</p>
                                 <div class="project-links">
                                     <a href="https://zerocloud-studio.pages.dev/" target="_blank" rel="noopener noreferrer">Live app <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                                     <a href="https://github.com/FadyTawadrous/ZeroCloud-Studio" target="_blank" rel="noopener noreferrer">Code <i class="fab fa-github" aria-hidden="true"></i></a>
@@ -325,8 +329,10 @@
                             <button type="button" class="project-shot" data-bs-toggle="modal" data-bs-target="#videoModal"
                                 data-video-id="KUVz6iifiwE" data-video-title="Full-Stack E-Commerce Platform"
                                 aria-label="Watch the full-stack e-commerce platform demo">
-                                <img src="https://img.youtube.com/vi/KUVz6iifiwE/hqdefault.jpg" alt="Full-stack e-commerce platform"
-                                    width="480" height="360" loading="lazy" decoding="async">
+                                <img src="https://img.youtube.com/vi/KUVz6iifiwE/maxresdefault.jpg"
+                                    data-fallback="https://img.youtube.com/vi/KUVz6iifiwE/hqdefault.jpg"
+                                    alt="Full-stack e-commerce platform"
+                                    width="1280" height="720" loading="lazy" decoding="async">
                                 <span class="play-tag"><i class="fas fa-play" aria-hidden="true"></i> Watch demo</span>
                             </button>
                             <div class="project-info">
@@ -351,8 +357,10 @@
                                 <button type="button" class="project-shot" data-bs-toggle="modal" data-bs-target="#videoModal"
                                     data-video-id="9ai9xt8iOzA" data-video-title="Real-Time Task Management"
                                     aria-label="Watch the task management app demo">
-                                    <img src="https://img.youtube.com/vi/9ai9xt8iOzA/hqdefault.jpg" alt="Blazor task management dashboard"
-                                        width="480" height="360" loading="lazy" decoding="async">
+                                    <img src="https://img.youtube.com/vi/9ai9xt8iOzA/maxresdefault.jpg"
+                                        data-fallback="https://img.youtube.com/vi/9ai9xt8iOzA/hqdefault.jpg"
+                                        alt="Blazor task management dashboard"
+                                        width="1280" height="720" loading="lazy" decoding="async">
                                     <span class="play-tag"><i class="fas fa-play" aria-hidden="true"></i> Demo</span>
                                 </button>
                                 <div class="project-info">
@@ -361,7 +369,7 @@
                                     <p class="project-text">
                                         A real-time task dashboard with custom authentication, live updates and a responsive UI.
                                     </p>
-                                    <p class="stack-line">Blazor Server · ASP.NET Core · EF Core · SQL Server</p>
+                                    <p class="stack-line">Blazor Server · ASP.NET Core · EF Core · SQL Server · Bootstrap</p>
                                     <div class="project-links">
                                         <a href="https://github.com/FadyTawadrous/TaskManager" target="_blank" rel="noopener noreferrer">Code <i class="fab fa-github" aria-hidden="true"></i></a>
                                     </div>
@@ -373,8 +381,10 @@
                                 <button type="button" class="project-shot" data-bs-toggle="modal" data-bs-target="#videoModal"
                                     data-video-id="PLGwa9oQzPw" data-video-title="MVC HR &amp; Department Manager"
                                     aria-label="Watch the HR and department manager demo">
-                                    <img src="https://img.youtube.com/vi/PLGwa9oQzPw/hqdefault.jpg" alt="MVC HR management application"
-                                        width="480" height="360" loading="lazy" decoding="async">
+                                    <img src="https://img.youtube.com/vi/PLGwa9oQzPw/maxresdefault.jpg"
+                                        data-fallback="https://img.youtube.com/vi/PLGwa9oQzPw/hqdefault.jpg"
+                                        alt="MVC HR management application"
+                                        width="1280" height="720" loading="lazy" decoding="async">
                                     <span class="play-tag"><i class="fas fa-play" aria-hidden="true"></i> Demo</span>
                                 </button>
                                 <div class="project-info">
@@ -384,7 +394,7 @@
                                         Employee and department management with strict DAL / BLL / PL layers, soft delete
                                         and English / Arabic localization.
                                     </p>
-                                    <p class="stack-line">ASP.NET Core MVC · EF Core · SQL Server · Razor</p>
+                                    <p class="stack-line">ASP.NET Core MVC · EF Core · SQL Server · Razor · Bootstrap</p>
                                     <div class="project-links">
                                         <a href="https://github.com/FadyTawadrous/MVC-HR-Manager" target="_blank" rel="noopener noreferrer">Code <i class="fab fa-github" aria-hidden="true"></i></a>
                                     </div>
@@ -396,8 +406,10 @@
                                 <button type="button" class="project-shot" data-bs-toggle="modal" data-bs-target="#videoModal"
                                     data-video-id="fl3murEfGBU" data-video-title="Angular E-Commerce Storefront"
                                     aria-label="Watch the Angular storefront demo">
-                                    <img src="https://img.youtube.com/vi/fl3murEfGBU/hqdefault.jpg" alt="Angular e-commerce storefront"
-                                        width="480" height="360" loading="lazy" decoding="async">
+                                    <img src="https://img.youtube.com/vi/fl3murEfGBU/maxresdefault.jpg"
+                                        data-fallback="https://img.youtube.com/vi/fl3murEfGBU/hqdefault.jpg"
+                                        alt="Angular e-commerce storefront"
+                                        width="1280" height="720" loading="lazy" decoding="async">
                                     <span class="play-tag"><i class="fas fa-play" aria-hidden="true"></i> Demo</span>
                                 </button>
                                 <div class="project-info">
@@ -420,8 +432,10 @@
                                 <button type="button" class="project-shot" data-bs-toggle="modal" data-bs-target="#videoModal"
                                     data-video-id="78ca-iw8F54" data-video-title="Memory Card Game"
                                     aria-label="Watch the memory game demo">
-                                    <img src="https://img.youtube.com/vi/78ca-iw8F54/hqdefault.jpg" alt="Memory card game"
-                                        width="480" height="360" loading="lazy" decoding="async">
+                                    <img src="https://img.youtube.com/vi/78ca-iw8F54/maxresdefault.jpg"
+                                        data-fallback="https://img.youtube.com/vi/78ca-iw8F54/hqdefault.jpg"
+                                        alt="Memory card game"
+                                        width="1280" height="720" loading="lazy" decoding="async">
                                     <span class="play-tag"><i class="fas fa-play" aria-hidden="true"></i> Demo</span>
                                 </button>
                                 <div class="project-info">
@@ -652,7 +666,7 @@
                                     </li>
                                     <li>
                                         <a href="Fady-Tawadrous-Ayoub-Resume.pdf" target="_blank" rel="noopener">
-                                            <span>Résumé (PDF)</span><i class="fas fa-arrow-down" aria-hidden="true"></i>
+                                            <span>Résumé (PDF)</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
                                         </a>
                                     </li>
                                 </ul>
@@ -716,7 +730,7 @@
                     </div>
                 </div>
                 <div class="ratio ratio-16x9">
-                    <iframe id="videoModalFrame" src="" title="Project demo video"
+                    <iframe id="videoModalFrame" title="Project demo video"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowfullscreen></iframe>
                 </div>

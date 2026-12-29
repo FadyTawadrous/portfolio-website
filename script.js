@@ -8,22 +8,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const root = document.documentElement;
     const EMAIL = 'fadytawadrous3@gmail.com';
 
-    /* ---------- 1. Theme ---------- */
+    /* ---------- 1. Theme (zero-lag GPU transition) ---------- */
     const toggles = document.querySelectorAll('.theme-toggle');
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const THEME_COLORS = { dark: '#0c0d10', light: '#fafafa' };
 
     const getStored = () => {
         try { return localStorage.getItem('portfolio-theme'); } catch (e) { return null; }
     };
 
-    const applyTheme = (theme, persist) => {
+    const syncThemeDom = (theme, persist) => {
         root.setAttribute('data-theme', theme);
         root.setAttribute('data-bs-theme', theme);
         if (persist) {
             try { localStorage.setItem('portfolio-theme', theme); } catch (e) { /* storage blocked */ }
         }
-        if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#111015' : '#f5f3ee');
+        if (metaTheme) metaTheme.setAttribute('content', THEME_COLORS[theme] || THEME_COLORS.light);
 
         const isDark = theme === 'dark';
         toggles.forEach((btn) => {
@@ -35,10 +37,65 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
-    applyTheme(getStored() || (darkQuery.matches ? 'dark' : 'light'), false);
+    let themeTxId = 0;
+
+    const applyTheme = (theme, persist, triggerEl) => {
+        const txId = ++themeTxId;
+
+        const updateNow = () => {
+            root.classList.add('theme-switching');
+            syncThemeDom(theme, persist);
+            // Force one synchronous style flush so all elements swap together in a single frame
+            void root.offsetHeight;
+            requestAnimationFrame(() => {
+                if (txId === themeTxId) root.classList.remove('theme-switching');
+            });
+        };
+
+        if (!triggerEl || motionQuery.matches || typeof document.startViewTransition !== 'function') {
+            updateNow();
+            return;
+        }
+
+        const rect = triggerEl.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        const maxRadius = Math.hypot(
+            Math.max(x, window.innerWidth - x),
+            Math.max(y, window.innerHeight - y)
+        );
+
+        const transition = document.startViewTransition(() => {
+            root.classList.add('theme-switching');
+            syncThemeDom(theme, persist);
+        });
+
+        transition.ready.then(() => {
+            root.animate(
+                {
+                    clipPath: [
+                        `circle(0px at ${x}px ${y}px)`,
+                        `circle(${maxRadius}px at ${x}px ${y}px)`
+                    ]
+                },
+                {
+                    duration: 360,
+                    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                    pseudoElement: '::view-transition-new(root)'
+                }
+            );
+        }).catch(() => { /* fallback handled silently */ });
+
+        transition.finished.finally(() => {
+            if (txId === themeTxId) root.classList.remove('theme-switching');
+        });
+    };
+
+    syncThemeDom(getStored() || (darkQuery.matches ? 'dark' : 'light'), false);
 
     toggles.forEach((btn) => btn.addEventListener('click', () => {
-        applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next, true, btn);
     }));
 
     darkQuery.addEventListener('change', (e) => {
@@ -83,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
     onScroll();
 
-    /* ---------- 3. Close the mobile menu after choosing a link ---------- */
+    /* ---------- 3. Close the mobile menu after choosing a link or clicking outside ---------- */
     const menu = document.getElementById('navMenu');
     const closeMenu = () => {
         if (menu && menu.classList.contains('show') && window.bootstrap) {
@@ -92,8 +149,28 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     navLinks.forEach((link) => link.addEventListener('click', closeMenu));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+    document.addEventListener('click', (e) => {
+        if (menu && menu.classList.contains('show') && header && !header.contains(e.target)) {
+            closeMenu();
+        }
+    });
 
-    /* ---------- 4. YouTube demo modal (loads the player only on demand) ---------- */
+    /* ---------- 4. YouTube demo modal + HD thumbnail fallback ---------- */
+    document.querySelectorAll('.project-shot img[data-fallback]').forEach((img) => {
+        const useFallback = () => {
+            const fallback = img.getAttribute('data-fallback');
+            if (!fallback || img.dataset.fallbackApplied) return;
+            img.dataset.fallbackApplied = 'true';
+            img.src = fallback;
+        };
+        img.addEventListener('error', useFallback);
+        img.addEventListener('load', () => {
+            // YouTube returns a 120x90 grey placeholder when maxresdefault.jpg is unavailable
+            if (img.naturalWidth > 0 && img.naturalWidth <= 120) useFallback();
+        });
+        if (img.complete && img.naturalWidth > 0 && img.naturalWidth <= 120) useFallback();
+    });
+
     const modal = document.getElementById('videoModal');
     const frame = document.getElementById('videoModalFrame');
     const title = document.getElementById('videoModalTitle');
@@ -109,7 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (frame) frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
         });
         modal.addEventListener('hidden.bs.modal', () => {
-            if (frame) frame.src = '';
+            if (frame) frame.removeAttribute('src');
         });
     }
 
@@ -164,15 +241,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const readForm = () => {
         const fields = ['contact-name', 'contact-email', 'contact-message'].map((id) => document.getElementById(id));
         let firstInvalid = null;
+        let hasEmpty = false;
+        let hasBadEmail = false;
+
         fields.forEach((f) => {
-            const valid = f.checkValidity() && f.value.trim() !== '';
+            const empty = f.value.trim() === '';
+            const valid = !empty && f.checkValidity();
             f.classList.toggle('is-invalid', !valid);
             f.setAttribute('aria-invalid', String(!valid));
-            if (!valid && !firstInvalid) firstInvalid = f;
+            if (!valid) {
+                if (empty) hasEmpty = true;
+                else if (f.type === 'email') hasBadEmail = true;
+                if (!firstInvalid) firstInvalid = f;
+            }
         });
         if (firstInvalid) {
             firstInvalid.focus();
-            showToast('Please fill in every field');
+            showToast(hasBadEmail && !hasEmpty ? 'Please enter a valid email address' : 'Please fill in every field');
             return null;
         }
         const [name, email, message] = fields.map((f) => f.value.trim());
@@ -210,9 +295,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* ---------- 7. Reveal on scroll ---------- */
     const reveals = document.querySelectorAll('.reveal');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (reduceMotion || !('IntersectionObserver' in window)) {
+    if (motionQuery.matches || !('IntersectionObserver' in window)) {
         reveals.forEach((el) => el.classList.add('in'));
     } else {
         const io = new IntersectionObserver((entries, obs) => {

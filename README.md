@@ -6,7 +6,7 @@ Personal portfolio of **Fady Tawadrous Ayoub**, a **.NET Full-Stack Developer** 
 
 ## Design
 
-- **Editorial "spec sheet" style**: warm paper background, ink-black type and a single accent colour (the .NET brand purple).
+- **Editorial "spec sheet" style**: crisp studio graphite palette with an electric cyan accent, serif display type and monospace labels.
 - **Typography**: Fraunces (serif display), Inter (body) and JetBrains Mono (labels, dates, tech stacks).
 - **Hairline rules instead of cards**: experience and skills read like a printed spec table; projects use large screenshots with plain text links.
 - **Small details**: an arched portrait with a rotating badge, a `Fady.cs` C# record in the About section, and numbered sections with sticky labels on desktop.
