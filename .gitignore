@@ -1,0 +1,5 @@
+# Private CV files (original CV with phone number + CV source). Never publish.
+_cv-private/
+
+# Local preview config
+.claude/
